@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Nhật Bản 3/2027 · Bản đồ</title>
+<style>
+:root{--bg:#FAF8F4;--sf:#fff;--bd:#EAE5DB;--ink:#2E2B25;--mu:#7d7566;--am:#B8752E;--ams:#F3E4CC;--te:#4F7C77;--tes:#DEEBE9;--co:#B5654F;--cos:#F3E1DA}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif}
+.w{max-width:640px;margin:0 auto;padding:0 14px 60px}
+h1{font:700 26px/1.15 Georgia,serif;margin:18px 0 4px}.sub{color:var(--mu);font-size:13.5px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0;position:sticky;top:0;background:var(--bg);z-index:2}
+.chip{flex:none;border:1px solid var(--bd);background:var(--sf);border-radius:999px;padding:7px 12px;font:600 13px system-ui;color:var(--mu);min-height:44px;cursor:pointer}
+.chip small{display:block;font-weight:500;font-size:11px}.chip.on{background:var(--am);border-color:var(--am);color:#fff}
+h2{font:700 20px Georgia,serif;margin:6px 0 2px}.dsub{color:var(--mu);font-size:13px;margin-bottom:10px}
+.map{width:100%;height:340px;border:0;border-radius:12px;background:#e9e6df;display:block}
+.big{display:inline-flex;align-items:center;gap:6px;margin:8px 0 14px;min-height:42px;padding:8px 13px;border-radius:9px;background:var(--te);color:#fff;font-weight:600;text-decoration:none;font-size:14px}
+.st{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.row{display:flex;gap:10px;align-items:flex-start}
+.num{flex:none;width:26px;height:26px;border-radius:50%;background:var(--am);color:#fff;font:700 13px/26px system-ui;text-align:center;margin-top:2px}
+.tm{font:600 12px ui-monospace,monospace;color:var(--am)}.nm{font-weight:600}.q{font-size:12px;color:var(--mu)}
+.tools{margin-left:auto;display:flex;gap:4px}.tools button{border:1px solid var(--bd);background:var(--bg);border-radius:8px;width:36px;height:36px;font-size:16px;cursor:pointer;color:var(--ink)}
+.leg{margin:2px 0 10px 36px}
+.leg summary{cursor:pointer;color:var(--te);font-weight:600;font-size:13.5px;min-height:40px;display:flex;align-items:center}
+.leg iframe{width:100%;height:300px;border:0;border-radius:10px;display:block}
+.leg a{font-size:13px;color:var(--te)}
+.add{background:var(--sf);border:1.5px dashed var(--bd);border-radius:12px;padding:12px;display:grid;gap:8px;margin:6px 0 16px}
+.add input{font:16px system-ui;padding:9px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg)}
+.add button,.ghost{font:600 14px system-ui;min-height:42px;border-radius:9px;border:0;background:var(--am);color:#fff;cursor:pointer}
+.ghost{background:none;border:1px solid var(--bd);color:var(--mu);padding:0 12px}
+.note{font-size:12.5px;color:var(--mu)}
+:focus-visible{outline:2px solid var(--te);outline-offset:2px}
+</style></head><body><div class="w">
+<h1>Nhật Bản 12/3 → 21/3/2027</h1>
+<div class="sub">Bản đồ Google từng ngày. Thêm, bớt, đổi thứ tự điểm thì bản đồ và đường đi tự cập nhật.</div>
+<div class="chips" id="chips"></div>
+<div id="day"></div>
+<p class="note">Thay đổi lưu trên máy này. <button class="ghost" id="reset">Khôi phục lịch gốc của ngày này</button></p>
+</div>
+<script>
+const D0=[
+{k:'d0',c:'12/3 · T6',t:'Hà Nội → Thượng Hải',s:'Bay trưa, tối quá cảnh qua đêm ở Phố Đông',e:[
+ {t:'09:30',n:'Có mặt sân bay Nội Bài, nhà ga T2',q:'Noi Bai International Airport Terminal 2',v:250000,o:'Grab ra sân bay',tip:'Mang ổ chuyển đổi điện (Nhật dùng phích dẹt 2 chân, 100V).'},
+ {t:'12:25',n:'Bay Air China HAN → PVG',f:1,o:'CA704 · đến Thượng Hải 16:30'},
+ {t:'16:30',n:'Quá cảnh sân bay Phố Đông, T2',q:'Shanghai Pudong International Airport Terminal 2',v:700000,o:'Ăn tối, chờ khoảng 21 tiếng',tip:'Hỏi Air China về khách sạn quá cảnh và việc được ra khỏi sân bay. Cài Alipay hoặc WeChat Pay trước để trả tiền.'},
+]},
+{k:'d1',c:'13/3 · T7',t:'Thượng Hải → Tokyo',s:'Tối mới tới Narita, về thẳng Shinjuku',e:[
+ {t:'14:05',n:'Bay Air China PVG → NRT',f:1,o:'CA919 · đến Narita 18:10'},
+ {t:'18:10',n:'Đến sân bay Narita, nhà ga T1',q:'Narita International Airport Terminal 1',o:'Nhập cảnh, lấy hành lý',tip:'Khai Visit Japan Web trước để quét mã QR khi nhập cảnh. Cài Suica qua Apple Pay, nạp bằng thẻ để đi tàu.'},
+ {t:'19:30',n:'Narita Express về Shinjuku',q:'Narita Airport Terminal 1 Station',y:6500,o:'Khoảng 80 phút',tip:'Mua vé ở quầy JR, xuất trình hộ chiếu. Vali to thì tìm thang máy theo biển dành cho xe lăn.'},
+ {t:'21:00',n:'Nhận phòng Hotel Livemax Shinjuku-Kabukicho',q:'Hotel Livemax Shinjuku Kabukicho'},
+ {t:'21:30',n:'Ăn tối ở Omoide Yokocho',q:'Omoide Yokocho Shinjuku',y:4000,o:'Hẻm quán nướng nhỏ cạnh ga Shinjuku'},
+]},
+{k:'d2',c:'14/3 · CN',t:'Núi Phú Sĩ trong ngày',s:'Chùa Chureito, hồ Kawaguchi, Lawson',e:[
+ {t:'07:00',n:'Xe bus cao tốc ở Busta Shinjuku',q:'Busta Shinjuku',y:8800,o:'Khứ hồi, khoảng 2 tiếng mỗi chiều',tip:'Mua vé express bus ở quầy hoặc đặt trước trên mạng. Xem dự báo thấy núi ở fuji-san.info 3 ngày trước.'},
+ {t:'09:30',n:'Chùa Chureito',q:'Chureito Pagoda',y:1200,o:'Tàu Fujikyu từ Kawaguchiko đến ga Shimoyoshida',tip:'Khoảng 400 bậc thang. Đi buổi sáng nhìn núi rõ hơn.'},
+ {t:'12:00',n:'Ăn trưa quanh ga Kawaguchiko',q:'Kawaguchiko Station',y:3500},
+ {t:'13:30',n:'Hồ Kawaguchi, công viên Oishi',q:'Oishi Park Lake Kawaguchi',y:2000,o:'Bus vòng quanh hồ'},
+ {t:'15:30',n:'Lawson nhìn núi Phú Sĩ',q:'Lawson Kawaguchiko Station Mae',y:1000,tip:'Đông người chụp ảnh, đứng trên vỉa hè và nhường đường xe.'},
+ {t:'17:00',n:'Bus về Shinjuku, ăn tối',q:'Hotel Livemax Shinjuku Kabukicho',y:4000},
+]},
+{k:'d3',c:'15/3 · T2',t:'Asakusa – Harajuku – Shibuya',s:'Chùa cổ buổi sáng, phố trẻ buổi chiều',e:[
+ {t:'08:00',n:'Chùa Senso-ji',q:'Senso-ji',y:1600,o:'Vé tàu điện ngầm 24 giờ cho 2 người',tip:'Đến trước 9 giờ để vắng người.'},
+ {t:'09:30',n:'Phố Nakamise, ăn sáng vặt',q:'Nakamise Shopping Street',y:2500},
+ {t:'12:00',n:'Ăn trưa rồi đi đền Meiji',q:'Meiji Jingu',y:3500},
+ {t:'14:30',n:'Harajuku, phố Takeshita',q:'Takeshita Street',y:2000},
+ {t:'17:30',n:'Shibuya, ngã tư Scramble',q:'Shibuya Scramble Crossing',y:5000,o:'Ăn tối ở Shibuya'},
+]},
+{k:'d4',c:'16/3 · T3',t:'Tokyo Disneyland → xe đêm đi Kyoto',s:'Trả phòng, gửi vali, chơi cả ngày',e:[
+ {t:'07:30',n:'Trả phòng, tàu JR Keiyo đi Maihama',q:'Maihama Station',y:800},
+ {t:'08:15',n:'Gửi vali ở tủ khoá gần cổng',q:'Tokyo Disneyland Bus Terminal',y:1500,tip:'Tủ khoá cỡ lớn ¥800–1.500, chỉ nhận tiền mặt, nằm ngoài cổng công viên. Hết tủ thì gửi vali đi Kyoto bằng takkyubin.'},
+ {t:'09:00',n:'Tokyo Disneyland',q:'Tokyo Disneyland',y:24800,o:'Vé 1 ngày khoảng ¥9.400/người và ăn trong công viên',tip:'Giá vé đổi theo ngày, mua trước trên app Tokyo Disney Resort.'},
+ {t:'21:00',n:'Xe đêm VIP Liner đi Kyoto',q:'Tokyo Disneyland Bus Terminal',y:16000,o:'Ghế thường 4 hàng, ¥8.000/người',tip:'Lấy vali ra trước 20:30. Mang áo khoác mỏng và gối cổ.'},
+]},
+{k:'d5',c:'17/3 · T4',t:'Kyoto: kimono và Kiyomizu',s:'Sáng sớm tới Kyoto, tối dạo Pontocho',e:[
+ {t:'06:05',n:'Đến phòng chờ VIP Liner Kyoto, gửi đồ',q:'VIP Liner Kyoto Lounge',y:1000,tip:'Phòng chờ mở 6:00–10:00 và 12:00–23:50. Hỏi giá gửi hành lý tại quầy.'},
+ {t:'08:30',n:'Thuê kimono ở Higashiyama',q:'Kimono rental Kiyomizu-zaka Kyoto',y:9000,tip:'Ở Kyoto đi xe bus tiện hơn tàu. Đặt kimono trước, chọn gói có làm tóc.'},
+ {t:'10:00',n:'Chùa Kiyomizu-dera, dốc Sannenzaka',q:'Kiyomizu-dera',y:4000,o:'Vé chùa và ăn trưa'},
+ {t:'15:00',n:'Trả kimono, lấy vali, nhận phòng',q:'Hotel Livemax BUDGET Kyoto Gojo',y:500},
+ {t:'18:30',n:'Ăn tối ở Pontocho',q:'Pontocho Alley',y:6000,o:'Hẻm quán ven sông Kamo'},
+]},
+{k:'d6',c:'18/3 · T5',t:'Fushimi Inari → Osaka',s:'Cổng đỏ buổi sáng, tối ở Dotonbori',e:[
+ {t:'07:00',n:'Đền Fushimi Inari',q:'Fushimi Inari Taisha',y:1500,o:'Ăn sáng quanh đền',tip:'Đi sớm trước 8 giờ. Leo đến ngã tư Yotsutsuji là đủ đẹp, lên đỉnh mất 2–3 tiếng.'},
+ {t:'10:30',n:'Trả phòng, tàu Keihan sang Osaka',q:'Yodoyabashi Station',y:1000},
+ {t:'12:00',n:'Nhận phòng Hotel Livemax Osaka Yodoyabashi',q:'Hotel Livemax Osaka Yodoyabashi',y:3000,o:'Gửi đồ, ăn trưa'},
+ {t:'17:00',n:'Dotonbori, biển Glico',q:'Dotonbori Glico Sign',y:7000,o:'Ăn vặt và ăn tối'},
+ {t:'19:30',n:'Phố mua sắm Shinsaibashi',q:'Shinsaibashi-suji Shopping Street',y:500},
+]},
+{k:'d7',c:'19/3 · T6',t:'Chùa Katsuo-ji, Shinsekai',s:'Sáng lên núi Minoh, tối ăn kushikatsu',e:[
+ {t:'08:00',n:'Tàu Midosuji đến ga Minoh-Kayano',q:'Minoh-Kayano Station',y:1600},
+ {t:'09:00',n:'Chùa Katsuo-ji',q:'Katsuo-ji Temple',y:3000,o:'Bus từ ga lên chùa, vé vào cửa, búp bê daruma',tip:'Chùa xa trung tâm, nên đi sớm. Xem giờ bus chiều về trước khi lên.'},
+ {t:'13:00',n:'Về lại Osaka, ăn trưa',q:'Hotel Livemax Osaka Yodoyabashi',y:3000},
+ {t:'17:00',n:'Khu Shinsekai',q:'Shinsekai Osaka',y:4500,o:'Ăn kushikatsu'},
+ {t:'19:00',n:'Tháp Tsutenkaku',q:'Tsutenkaku Tower',y:2400},
+]},
+{k:'d8',c:'20/3 · T7',t:'Rinku Outlet → rời Nhật',s:'Mua sắm cạnh sân bay, chiều bay',e:[
+ {t:'08:30',n:'Trả phòng, tàu Nankai đi Rinku Town',q:'Rinku Town Station',y:2400},
+ {t:'09:30',n:'Rinku Premium Outlets',q:'Rinku Premium Outlets',y:2500,o:'Ăn trưa ở đây. Tiền mua sắm tính riêng.',tip:'Hoá đơn từ ¥5.500 trở lên mới được miễn thuế, mang hộ chiếu. Đồ miễn thuế để trong vali xách tay, đừng ký gửi vội.'},
+ {t:'13:30',n:'Ra sân bay Kansai, nhà ga T1',q:'Kansai International Airport Terminal 1',y:800},
+ {t:'16:30',n:'Bay Air China KIX → PVG',f:1,o:'Quá cảnh Thượng Hải khoảng 19 tiếng 45 phút'},
+]},
+{k:'d9',c:'21/3 · CN',t:'Thượng Hải → Hà Nội',s:'Quá cảnh qua đêm, chiều về tới nhà',e:[
+ {t:'00:00',n:'Quá cảnh sân bay Phố Đông',q:'Shanghai Pudong International Airport',v:700000,o:'Ăn uống trong lúc chờ'},
+ {t:'14:00',n:'Bay Air China PVG → HAN',f:1,o:'Đến Nội Bài 16:55'},
+ {t:'16:55',n:'Về tới Nội Bài',q:'Noi Bai International Airport Terminal 2',v:250000,o:'Grab về nhà'},
+]},
+];
+const LL={"Noi Bai International Airport Terminal 2": [21.21889, 105.80446], "Shanghai Pudong International Airport Terminal 2": [31.14274, 121.80411], "Shanghai Pudong International Airport": [31.14274, 121.80411], "Narita International Airport Terminal 1": [35.7631, 140.38637], "Narita Airport Terminal 1 Station": [35.7654, 140.38599], "Hotel Livemax Shinjuku Kabukicho": [35.6955, 139.703], "Omoide Yokocho Shinjuku": [35.69302, 139.6997], "Busta Shinjuku": [35.68882, 139.70069], "Chureito Pagoda": [35.50129, 138.80136], "Kawaguchiko Station": [35.49856, 138.76834], "Oishi Park Lake Kawaguchi": [35.52329, 138.74654], "Lawson Kawaguchiko Station Mae": [35.50316, 138.76927], "Senso-ji": [35.7134, 139.79553], "Nakamise Shopping Street": [35.7118, 139.7964], "Meiji Jingu": [35.67484, 139.69963], "Takeshita Street": [35.67116, 139.70496], "Shibuya Scramble Crossing": [35.6595, 139.7005], "Maihama Station": [35.63585, 139.88376], "Tokyo Disneyland Bus Terminal": [35.63618, 139.88099], "Tokyo Disneyland": [35.63266, 139.88142], "VIP Liner Kyoto Lounge": [34.985, 135.759], "Kimono rental Kiyomizu-zaka Kyoto": [34.99574, 135.7818], "Kiyomizu-dera": [34.9943, 135.78444], "Hotel Livemax BUDGET Kyoto Gojo": [34.99572, 135.7509], "Pontocho Alley": [35.00425, 135.77121], "Fushimi Inari Taisha": [34.96752, 135.77971], "Yodoyabashi Station": [34.69164, 135.50095], "Hotel Livemax Osaka Yodoyabashi": [34.68686, 135.50508], "Dotonbori Glico Sign": [34.66903, 135.50157], "Shinsaibashi-suji Shopping Street": [34.67067, 135.50133], "Minoh-Kayano Station": [34.8321, 135.48924], "Katsuo-ji Temple": [34.86562, 135.49226], "Shinsekai Osaka": [34.65209, 135.50619], "Tsutenkaku Tower": [34.65254, 135.50631], "Rinku Town Station": [34.41075, 135.29966], "Rinku Premium Outlets": [34.40629, 135.29523], "Kansai International Airport Terminal 1": [34.43433, 135.2442]};
+const KEY='jp27-maps';
+let ED={};try{ED=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ED))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const enc=encodeURIComponent;
+let cur=0;{const m=/^#ngay-(\d)$/.exec(location.hash);if(m)cur=+m[1]}
+const stops=i=>ED[i]||D0[i].e.filter(x=>x.q).map(x=>({t:x.t,n:x.n,q:x.q}));
+const loc=s=>LL[s.q]?LL[s.q].join(','):s.q;
+const dirEmbed=(a,b)=>`https://maps.google.com/maps?saddr=${enc(loc(a))}&daddr=${enc(loc(b))}&dirflg=r&hl=vi&output=embed`;
+const dirOpen=(a,b)=>`https://www.google.com/maps/dir/?api=1&origin=${enc(a.q)}&destination=${enc(b.q)}&travelmode=transit`;
+function dayEmbed(S){if(S.length===1)return `https://maps.google.com/maps?q=${enc(S[0].q)}&hl=vi&z=15&output=embed`;
+ return `https://maps.google.com/maps?saddr=${enc(loc(S[0]))}&daddr=${S.slice(1).map(s=>enc(loc(s))).join('+to:')}&dirflg=w&hl=vi&output=embed`}
+function dayOpen(S){const o=S[0].q,d=S[S.length-1].q,w=S.slice(1,-1).map(s=>s.q).join('|');return `https://www.google.com/maps/dir/?api=1&origin=${enc(o)}&destination=${enc(d)}${w?'&waypoints='+enc(w):''}`}
+function chips(){document.getElementById('chips').innerHTML=D0.map((d,i)=>`<button class="chip${i===cur?' on':''}" data-i="${i}"><small>${esc(d.c)}</small>Ngày ${i}</button>`).join('')}
+function render(){
+ const d=D0[cur],S=stops(cur);
+ document.getElementById('day').innerHTML=`<h2>${esc(d.t)}</h2><div class="dsub">${esc(d.s)}</div>
+ ${S.length?`<iframe class="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Bản đồ ngày ${cur}" src="${dayEmbed(S)}"></iframe>
+ <a class="big" href="${dayOpen(S)}" target="_blank" rel="noopener">Mở cả tuyến trong app Google Maps</a>`:''}
+ ${S.map((s,i)=>`${i?`<details class="leg"><summary>Đi tàu từ điểm ${i} đến điểm ${i+1}</summary><iframe loading="lazy" title="Đường đi tàu" data-src="${dirEmbed(S[i-1],s)}"></iframe><a href="${dirOpen(S[i-1],s)}" target="_blank" rel="noopener">Mở chỉ đường chi tiết (tuyến tàu, sân ga, giờ tàu) trong Google Maps</a></details>`:''}
+ <div class="st"><div class="row"><span class="num">${i+1}</span><div><div class="tm">${esc(s.t||'')}</div><div class="nm">${esc(s.n)}</div><div class="q">${esc(s.q)}</div></div>
+ <div class="tools"><button data-a="up" data-k="${i}" aria-label="Lên">↑</button><button data-a="dn" data-k="${i}" aria-label="Xuống">↓</button><button data-a="rm" data-k="${i}" aria-label="Xoá">✕</button></div></div></div>`).join('')}
+ <form class="add" id="add"><b>Thêm điểm vào ngày này</b><input id="an" placeholder="Tên điểm, ví dụ: Tokyo Tower" required><input id="at" placeholder="Giờ (không bắt buộc), ví dụ 15:00"><button>Thêm vào cuối ngày</button></form>`;
+}
+document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;cur=+b.dataset.i;history.replaceState(null,'','#ngay-'+cur);chips();render();scrollTo(0,0)});
+document.getElementById('day').addEventListener('toggle',e=>{const f=e.target.querySelector&&e.target.querySelector('iframe[data-src]');if(e.target.open&&f&&!f.src)f.src=f.dataset.src},true);
+document.getElementById('day').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const S=stops(cur).slice(),k=+b.dataset.k;
+ if(b.dataset.a==='rm')S.splice(k,1);else{const j=b.dataset.a==='up'?k-1:k+1;if(j<0||j>=S.length)return;[S[k],S[j]]=[S[j],S[k]]}
+ ED[cur]=S;save();render()});
+document.getElementById('day').addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('an').value.trim();if(!n)return;const S=stops(cur).slice();S.push({t:document.getElementById('at').value.trim(),n,q:n+', Japan'});ED[cur]=S;save();render()});
+document.getElementById('reset').onclick=()=>{delete ED[cur];save();render()};
+chips();render();
+</script></body></html>
