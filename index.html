@@ -17,7 +17,7 @@ h2{font:700 20px Georgia,serif;margin:6px 0 2px}.dsub{color:var(--mu);font-size:
 .row{display:flex;gap:10px;align-items:flex-start}
 .num{flex:none;width:26px;height:26px;border-radius:50%;background:var(--am);color:#fff;font:700 13px/26px system-ui;text-align:center;margin-top:2px}
 .tm{font:600 12px ui-monospace,monospace;color:var(--am)}.nm{font-weight:600}.q{font-size:12px;color:var(--mu)}
-.tools{margin-left:auto;display:flex;gap:4px}.tools button{border:1px solid var(--bd);background:var(--bg);border-radius:8px;width:36px;height:36px;font-size:16px;cursor:pointer;color:var(--ink)}
+.tools{margin-left:auto;display:flex;gap:4px;flex:none}.tools button{border:1px solid var(--bd);background:var(--bg);border-radius:8px;width:36px;height:36px;font-size:16px;cursor:pointer;color:var(--ink)}
 .how{margin:-2px 0 10px 13px;padding:8px 0 4px 20px;border-left:2px dashed var(--bd)}
 .hh{font-size:12px;color:var(--mu);font-weight:600;margin-bottom:4px}
 .sp{list-style:none;margin:0;padding:0;display:grid;gap:6px}
@@ -35,10 +35,14 @@ h2{font:700 20px Georgia,serif;margin:6px 0 2px}.dsub{color:var(--mu);font-size:
 .add button,.ghost{font:600 14px system-ui;min-height:42px;border-radius:9px;border:0;background:var(--am);color:#fff;cursor:pointer}
 .ghost{background:none;border:1px solid var(--bd);color:var(--mu);padding:0 12px}
 .note{font-size:12.5px;color:var(--mu)}
+.tip{margin-top:6px;padding:7px 9px;background:var(--cos);color:var(--co);border-radius:8px;font-size:13px;line-height:1.45}
+.lk{display:inline-block;margin-top:8px;color:var(--te);font-weight:600;font-size:14px}
 :focus-visible{outline:2px solid var(--te);outline-offset:2px}
 </style></head><body><div class="w">
 <h1>Nhật Bản 12/3 → 21/3/2027</h1>
 <div class="sub">Bản đồ Google từng ngày. Thêm, bớt, đổi thứ tự điểm thì bản đồ và đường đi tự cập nhật.</div>
+<a class="lk" href="https://claude.ai/artifact/KQiDh4VY9myQyHtQCU21zj" target="_blank" rel="noopener">Mở trang lịch trình đầy đủ (chi phí, mẹo, vé và chỗ ở)</a>
+<p class="note">Các bước đi tàu do Claude soạn và đã đối chiếu một số chặng với hướng dẫn trên mạng. Giờ tàu, giá và số tuyến bus có thể thay đổi, nên trước mỗi chặng hãy bấm mở trong app Google Maps để xem giờ thật.</p>
 <div class="chips" id="chips"></div>
 <div id="day"></div>
 <p class="note">Thay đổi lưu trên máy này. <button class="ghost" id="reset">Khôi phục lịch gốc của ngày này</button></p>
@@ -118,6 +122,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ED))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const enc=encodeURIComponent;
 let cur=0;{const m=/^#ngay-(\d)$/.exec(location.hash);if(m)cur=+m[1]}
+const TIP={};D0.forEach(d=>d.e.forEach(x=>{if(x.q&&x.tip)TIP[x.q]=(TIP[x.q]?TIP[x.q]+' ':'')+x.tip}));
 const stops=i=>ED[i]||D0[i].e.filter(x=>x.q).map(x=>({t:x.t,n:x.n,q:x.q}));
 const GQ={'Hotel Livemax Shinjuku Kabukicho':'東京都新宿区歌舞伎町2丁目33-3'};
 const loc=s=>GQ[s.q]||s.q;
@@ -131,7 +136,7 @@ const R={
 "Narita International Airport Terminal 1>Narita Airport Terminal 1 Station":[["Đi bộ","Theo biển \"Railways\" xuống tầng B1, khoảng 5 phút"]],
 "Narita Airport Terminal 1 Station>Hotel Livemax Shinjuku Kabukicho":[["Tàu","Narita Express (N'EX) thẳng đến ga Shinjuku, khoảng 80–90 phút, ~¥3.250/người"],["Đi bộ","Ra cửa Đông (East Exit), đi lên Kabukicho khoảng 8–10 phút"]],
 "Hotel Livemax Shinjuku Kabukicho>Omoide Yokocho Shinjuku":[["Đi bộ","Băng qua phía bắc ga Shinjuku sang cửa Tây (West Exit), khoảng 8–10 phút"]],
-"Busta Shinjuku>Chureito Pagoda":[["Bus","Bus cao tốc từ Busta Shinjuku (tầng 4) đến ga Kawaguchiko, khoảng 1 tiếng 50 phút"],["Tàu","Tàu Fujikyu từ Kawaguchiko đến ga Shimoyoshida (3 ga), khoảng 10 phút"],["Đi bộ","Khoảng 10 phút, rồi leo khoảng 400 bậc thang lên chùa"]],
+"Busta Shinjuku>Chureito Pagoda":[["Bus","Bus cao tốc từ Busta Shinjuku (tầng 4) đến ga Kawaguchiko, khoảng 1 tiếng 50 phút"],["Tàu","Tàu Fujikyu từ Kawaguchiko đến ga Shimoyoshida (ga thứ 4), khoảng 10 phút, ¥310/người"],["Đi bộ","Khoảng 10 phút đến đền Arakura Sengen, rồi leo khoảng 400 bậc thang lên chùa (tổng 20–30 phút)"]],
 "Chureito Pagoda>Kawaguchiko Station":[["Đi bộ","Xuống lại ga Shimoyoshida, khoảng 15 phút"],["Tàu","Tàu Fujikyu về ga Kawaguchiko, khoảng 10 phút"]],
 "Kawaguchiko Station>Oishi Park Lake Kawaguchi":[["Bus","Bus Retro tuyến Kawaguchiko (Red Line) đến bến Kawaguchiko Natural Living Center, khoảng 25 phút"]],
 "Oishi Park Lake Kawaguchi>Lawson Kawaguchiko Station Mae":[["Bus","Bus Retro về ga Kawaguchiko, khoảng 25 phút"],["Đi bộ","Từ ga đi bộ khoảng 5 phút đến Lawson"]],
@@ -143,16 +148,16 @@ const R={
 "Maihama Station>Tokyo Disneyland Bus Terminal":[["Đi bộ","Ra cửa phía Nam ga Maihama, khoảng 5 phút"]],
 "Tokyo Disneyland Bus Terminal>Tokyo Disneyland":[["Đi bộ","Khoảng 3 phút đến cổng vào"]],
 "Tokyo Disneyland>Tokyo Disneyland Bus Terminal":[["Đi bộ","Ra cổng, lấy vali ở tủ khoá, khoảng 5–10 phút. Có mặt trước 20:45"]],
-"VIP Liner Kyoto Lounge>Kimono rental Kiyomizu-zaka Kyoto":[["Đi bộ","Đến bến xe bus trước ga Kyoto (cửa Karasuma), khoảng 5–10 phút"],["Bus","Bus thành phố số 206 hoặc 100 đến bến Gojo-zaka, khoảng 15–20 phút, ¥230/người"],["Đi bộ","Lên dốc Kiyomizu-zaka khoảng 10 phút"]],
+"VIP Liner Kyoto Lounge>Kimono rental Kiyomizu-zaka Kyoto":[["Đi bộ","Đến bến xe bus trước ga Kyoto (cửa Karasuma), khoảng 5–10 phút"],["Bus","Bus thành phố số 206 (hoặc 100) đến bến Gojo-zaka, khoảng 15–20 phút, ¥230/người"],["Đi bộ","Lên dốc Kiyomizu-zaka khoảng 10 phút"]],
 "Kimono rental Kiyomizu-zaka Kyoto>Kiyomizu-dera":[["Đi bộ","Lên hết dốc Kiyomizu-zaka, khoảng 5 phút"]],
-"Kiyomizu-dera>Hotel Livemax BUDGET Kyoto Gojo":[["Đi bộ","Xuống dốc đến bến Gojo-zaka, khoảng 10 phút"],["Bus","Bus số 207 hoặc taxi khoảng 10–15 phút (taxi ~¥1.500–2.000, đỡ mệt khi đang mặc kimono)"]],
+"Kiyomizu-dera>Hotel Livemax BUDGET Kyoto Gojo":[["Đi bộ","Xuống dốc đến bến Gojo-zaka, khoảng 10 phút"],["Taxi","Taxi khoảng 10–15 phút, ~¥1.500–2.000 (đỡ mệt khi đang mặc kimono). Đi bus thì xem tuyến trên Google Maps"]],
 "Hotel Livemax BUDGET Kyoto Gojo>Pontocho Alley":[["Đi bộ","Đến ga Gojo (tuyến Karasuma), khoảng 10 phút"],["Tàu","Tàu điện ngầm Karasuma 1 ga đến Shijo"],["Đi bộ","Đi về phía sông Kamo đến Pontocho, khoảng 12 phút"]],
 "Fushimi Inari Taisha>Yodoyabashi Station":[["Tàu","JR Nara Line từ ga Inari về ga Kyoto (5 phút), về khách sạn lấy vali"],["Tàu","Tàu Keihan (chuyến Limited Express) từ ga Shichijo đến Yodoyabashi, khoảng 50 phút, ~¥430/người"]],
 "Yodoyabashi Station>Hotel Livemax Osaka Yodoyabashi":[["Đi bộ","Khoảng 7–8 phút"]],
 "Hotel Livemax Osaka Yodoyabashi>Dotonbori Glico Sign":[["Đi bộ","Đến ga Yodoyabashi, khoảng 7 phút"],["Tàu","Tuyến Midosuji (màu đỏ, M) đến Namba, 3 ga, khoảng 8 phút"],["Đi bộ","Đến cầu Ebisubashi xem biển Glico, khoảng 5 phút"]],
 "Dotonbori Glico Sign>Shinsaibashi-suji Shopping Street":[["Đi bộ","Đi lên phía Bắc qua cầu Ebisubashi, khoảng 3 phút"]],
-"Minoh-Kayano Station>Katsuo-ji Temple":[["Bus","Bus từ bến ga Minoh-Kayano lên Katsuo-ji khoảng 20 phút (chuyến thưa, xem giờ trước)"],["Taxi","Hoặc taxi khoảng 15 phút, ~¥2.500"]],
-"Katsuo-ji Temple>Hotel Livemax Osaka Yodoyabashi":[["Bus","Bus hoặc taxi về ga Minoh-Kayano, khoảng 20 phút"],["Tàu","Tuyến Midosuji (màu đỏ) thẳng về Yodoyabashi, khoảng 35 phút"],["Đi bộ","Về khách sạn khoảng 7 phút"]],
+"Minoh-Kayano Station>Katsuo-ji Temple":[["Bus","Bus Hankyu tuyến 30 từ bến số 8 ga Minoh-Kayano lên Katsuo-ji, khoảng 25 phút, 2–3 chuyến/giờ. Từ 1/10/2026 tuyến này không nhận tiền mặt, trả bằng Suica"],["Taxi","Hoặc taxi khoảng 15 phút, ~¥2.500"]],
+"Katsuo-ji Temple>Hotel Livemax Osaka Yodoyabashi":[["Bus","Bus Hankyu tuyến 30 về ga Minoh-Kayano, khoảng 25 phút"],["Tàu","Tuyến Midosuji (màu đỏ) thẳng về Yodoyabashi, khoảng 35 phút"],["Đi bộ","Về khách sạn khoảng 7 phút"]],
 "Hotel Livemax Osaka Yodoyabashi>Shinsekai Osaka":[["Tàu","Tuyến Midosuji từ Yodoyabashi đến Dobutsuen-mae, khoảng 12 phút"],["Đi bộ","Khoảng 5 phút vào khu Shinsekai"]],
 "Shinsekai Osaka>Tsutenkaku Tower":[["Đi bộ","Khoảng 2 phút"]],
 "Rinku Town Station>Rinku Premium Outlets":[["Đi bộ","Theo cầu đi bộ ra biển, khoảng 7 phút"]],
@@ -187,7 +192,7 @@ function render(){
  document.getElementById('day').innerHTML=`<h2>${esc(d.t)}</h2><div class="dsub">${esc(d.s)}</div>
  <p class="note" style="margin:4px 0 14px">Mỗi chặng có bản đồ Google đi tàu riêng ngay bên dưới.</p>
  ${S.map((s,i)=>`${i?legHTML(S[i-1],s,i):startHTML(s)}
- <div class="st"><div class="row"><span class="num">${i+1}</span><div><div class="tm">${esc(s.t||'')}</div><div class="nm">${esc(s.n)}</div><div class="q">${esc(s.q)}</div></div>
+ <div class="st"><div class="row"><span class="num">${i+1}</span><div><div class="tm">${esc(s.t||'')}</div><div class="nm">${esc(s.n)}</div><div class="q">${esc(s.q)}</div>${TIP[s.q]?`<div class="tip"><b>Mẹo</b> ${esc(TIP[s.q])}</div>`:''}</div>
  <div class="tools"><button data-a="up" data-k="${i}" aria-label="Lên">↑</button><button data-a="dn" data-k="${i}" aria-label="Xuống">↓</button><button data-a="rm" data-k="${i}" aria-label="Xoá">✕</button></div></div></div>`).join('')}
  <form class="add" id="add"><b>Thêm điểm vào ngày này</b><input id="an" placeholder="Tên điểm, ví dụ: Tokyo Tower" required><input id="at" placeholder="Giờ (không bắt buộc), ví dụ 15:00"><button>Thêm vào cuối ngày</button></form>`;
 }
