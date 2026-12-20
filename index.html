@@ -18,7 +18,15 @@ h2{font:700 20px Georgia,serif;margin:6px 0 2px}.dsub{color:var(--mu);font-size:
 .num{flex:none;width:26px;height:26px;border-radius:50%;background:var(--am);color:#fff;font:700 13px/26px system-ui;text-align:center;margin-top:2px}
 .tm{font:600 12px ui-monospace,monospace;color:var(--am)}.nm{font-weight:600}.q{font-size:12px;color:var(--mu)}
 .tools{margin-left:auto;display:flex;gap:4px}.tools button{border:1px solid var(--bd);background:var(--bg);border-radius:8px;width:36px;height:36px;font-size:16px;cursor:pointer;color:var(--ink)}
-.leg{margin:2px 0 10px 36px}
+.how{margin:-2px 0 10px 13px;padding:8px 0 4px 20px;border-left:2px dashed var(--bd)}
+.hh{font-size:12px;color:var(--mu);font-weight:600;margin-bottom:4px}
+.sp{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.sp li{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.45}
+.md{flex:none;font:700 11px system-ui;padding:3px 7px;border-radius:6px;min-width:52px;text-align:center;margin-top:1px}
+.md-w{background:#E1EBE0;color:#466b46}.md-t{background:#DEE6F3;color:#2f5597}.md-b{background:#F3E4CC;color:#8a5a1d}.md-f{background:#e6e1f3;color:#5b4a99}.md-x{background:#f3eecc;color:#7a6a12}.md-u{background:#eee;color:#666}
+.gm{display:inline-block;margin:8px 0 0;font-size:13px;color:var(--te);font-weight:600}
+.leg{margin:4px 0 0}
+
 .leg summary{cursor:pointer;color:var(--te);font-weight:600;font-size:13.5px;min-height:40px;display:flex;align-items:center}
 .leg iframe{width:100%;height:300px;border:0;border-radius:10px;display:block}
 .leg a{font-size:13px;color:var(--te)}
@@ -117,13 +125,65 @@ const dirOpen=(a,b)=>`https://www.google.com/maps/dir/?api=1&origin=${enc(a.q)}&
 function dayEmbed(S){if(S.length===1)return `https://maps.google.com/maps?q=${enc(S[0].q)}&hl=vi&z=15&output=embed`;
  return `https://maps.google.com/maps?saddr=${enc(loc(S[0]))}&daddr=${S.slice(1).map(s=>enc(loc(s))).join('+to:')}&dirflg=w&hl=vi&output=embed`}
 function dayOpen(S){const o=S[0].q,d=S[S.length-1].q,w=S.slice(1,-1).map(s=>s.q).join('|');return `https://www.google.com/maps/dir/?api=1&origin=${enc(o)}&destination=${enc(d)}${w?'&waypoints='+enc(w):''}`}
+const R={
+"Noi Bai International Airport Terminal 2>Shanghai Pudong International Airport Terminal 2":[["Bay","Air China CA704, 12:25 → 16:30 (giờ Thượng Hải)"]],
+"Narita International Airport Terminal 1>Narita Airport Terminal 1 Station":[["Đi bộ","Theo biển \"Railways\" xuống tầng B1, khoảng 5 phút"]],
+"Narita Airport Terminal 1 Station>Hotel Livemax Shinjuku Kabukicho":[["Tàu","Narita Express (N'EX) thẳng đến ga Shinjuku, khoảng 80–90 phút, ~¥3.250/người"],["Đi bộ","Ra cửa Đông (East Exit), đi lên Kabukicho khoảng 8–10 phút"]],
+"Hotel Livemax Shinjuku Kabukicho>Omoide Yokocho Shinjuku":[["Đi bộ","Băng qua phía bắc ga Shinjuku sang cửa Tây (West Exit), khoảng 8–10 phút"]],
+"Busta Shinjuku>Chureito Pagoda":[["Bus","Bus cao tốc từ Busta Shinjuku (tầng 4) đến ga Kawaguchiko, khoảng 1 tiếng 50 phút"],["Tàu","Tàu Fujikyu từ Kawaguchiko đến ga Shimoyoshida (3 ga), khoảng 10 phút"],["Đi bộ","Khoảng 10 phút, rồi leo khoảng 400 bậc thang lên chùa"]],
+"Chureito Pagoda>Kawaguchiko Station":[["Đi bộ","Xuống lại ga Shimoyoshida, khoảng 15 phút"],["Tàu","Tàu Fujikyu về ga Kawaguchiko, khoảng 10 phút"]],
+"Kawaguchiko Station>Oishi Park Lake Kawaguchi":[["Bus","Bus Retro tuyến Kawaguchiko (Red Line) đến bến Kawaguchiko Natural Living Center, khoảng 25 phút"]],
+"Oishi Park Lake Kawaguchi>Lawson Kawaguchiko Station Mae":[["Bus","Bus Retro về ga Kawaguchiko, khoảng 25 phút"],["Đi bộ","Từ ga đi bộ khoảng 5 phút đến Lawson"]],
+"Lawson Kawaguchiko Station Mae>Hotel Livemax Shinjuku Kabukicho":[["Đi bộ","Về ga Kawaguchiko, khoảng 5 phút"],["Bus","Bus cao tốc về Busta Shinjuku, khoảng 2 tiếng (chiều tối dễ tắc đường)"],["Đi bộ","Từ Busta về Kabukicho khoảng 15 phút"]],
+"Senso-ji>Nakamise Shopping Street":[["Đi bộ","Đi qua cổng Hozomon ra phố Nakamise, khoảng 3 phút"]],
+"Nakamise Shopping Street>Meiji Jingu":[["Đi bộ","Đến ga Asakusa (tuyến Ginza), khoảng 5 phút"],["Tàu","Tuyến Ginza (màu cam, G) từ Asakusa đến Omotesando, khoảng 30 phút"],["Tàu","Đổi tuyến Chiyoda (màu xanh lá, C), 1 ga đến Meiji-jingumae 〈Harajuku〉"],["Đi bộ","Vào cổng đền Meiji, khoảng 10 phút"]],
+"Meiji Jingu>Takeshita Street":[["Đi bộ","Ra cổng phía ga Harajuku, sang đường là phố Takeshita, khoảng 10 phút"]],
+"Takeshita Street>Shibuya Scramble Crossing":[["Tàu","JR Yamanote từ Harajuku đến Shibuya (1 ga), khoảng 3 phút"],["Đi bộ","Hoặc đi bộ dọc Meiji-dori khoảng 20 phút"]],
+"Maihama Station>Tokyo Disneyland Bus Terminal":[["Đi bộ","Ra cửa phía Nam ga Maihama, khoảng 5 phút"]],
+"Tokyo Disneyland Bus Terminal>Tokyo Disneyland":[["Đi bộ","Khoảng 3 phút đến cổng vào"]],
+"Tokyo Disneyland>Tokyo Disneyland Bus Terminal":[["Đi bộ","Ra cổng, lấy vali ở tủ khoá, khoảng 5–10 phút. Có mặt trước 20:45"]],
+"VIP Liner Kyoto Lounge>Kimono rental Kiyomizu-zaka Kyoto":[["Đi bộ","Đến bến xe bus trước ga Kyoto (cửa Karasuma), khoảng 5–10 phút"],["Bus","Bus thành phố số 206 hoặc 100 đến bến Gojo-zaka, khoảng 15–20 phút, ¥230/người"],["Đi bộ","Lên dốc Kiyomizu-zaka khoảng 10 phút"]],
+"Kimono rental Kiyomizu-zaka Kyoto>Kiyomizu-dera":[["Đi bộ","Lên hết dốc Kiyomizu-zaka, khoảng 5 phút"]],
+"Kiyomizu-dera>Hotel Livemax BUDGET Kyoto Gojo":[["Đi bộ","Xuống dốc đến bến Gojo-zaka, khoảng 10 phút"],["Bus","Bus số 207 hoặc taxi khoảng 10–15 phút (taxi ~¥1.500–2.000, đỡ mệt khi đang mặc kimono)"]],
+"Hotel Livemax BUDGET Kyoto Gojo>Pontocho Alley":[["Đi bộ","Đến ga Gojo (tuyến Karasuma), khoảng 10 phút"],["Tàu","Tàu điện ngầm Karasuma 1 ga đến Shijo"],["Đi bộ","Đi về phía sông Kamo đến Pontocho, khoảng 12 phút"]],
+"Fushimi Inari Taisha>Yodoyabashi Station":[["Tàu","JR Nara Line từ ga Inari về ga Kyoto (5 phút), về khách sạn lấy vali"],["Tàu","Tàu Keihan (chuyến Limited Express) từ ga Shichijo đến Yodoyabashi, khoảng 50 phút, ~¥430/người"]],
+"Yodoyabashi Station>Hotel Livemax Osaka Yodoyabashi":[["Đi bộ","Khoảng 7–8 phút"]],
+"Hotel Livemax Osaka Yodoyabashi>Dotonbori Glico Sign":[["Đi bộ","Đến ga Yodoyabashi, khoảng 7 phút"],["Tàu","Tuyến Midosuji (màu đỏ, M) đến Namba, 3 ga, khoảng 8 phút"],["Đi bộ","Đến cầu Ebisubashi xem biển Glico, khoảng 5 phút"]],
+"Dotonbori Glico Sign>Shinsaibashi-suji Shopping Street":[["Đi bộ","Đi lên phía Bắc qua cầu Ebisubashi, khoảng 3 phút"]],
+"Minoh-Kayano Station>Katsuo-ji Temple":[["Bus","Bus từ bến ga Minoh-Kayano lên Katsuo-ji khoảng 20 phút (chuyến thưa, xem giờ trước)"],["Taxi","Hoặc taxi khoảng 15 phút, ~¥2.500"]],
+"Katsuo-ji Temple>Hotel Livemax Osaka Yodoyabashi":[["Bus","Bus hoặc taxi về ga Minoh-Kayano, khoảng 20 phút"],["Tàu","Tuyến Midosuji (màu đỏ) thẳng về Yodoyabashi, khoảng 35 phút"],["Đi bộ","Về khách sạn khoảng 7 phút"]],
+"Hotel Livemax Osaka Yodoyabashi>Shinsekai Osaka":[["Tàu","Tuyến Midosuji từ Yodoyabashi đến Dobutsuen-mae, khoảng 12 phút"],["Đi bộ","Khoảng 5 phút vào khu Shinsekai"]],
+"Shinsekai Osaka>Tsutenkaku Tower":[["Đi bộ","Khoảng 2 phút"]],
+"Rinku Town Station>Rinku Premium Outlets":[["Đi bộ","Theo cầu đi bộ ra biển, khoảng 7 phút"]],
+"Rinku Premium Outlets>Kansai International Airport Terminal 1":[["Đi bộ","Về ga Rinku Town, khoảng 7 phút"],["Tàu","Tàu Nankai hoặc JR 1 ga đến Kansai Airport, khoảng 6 phút, ~¥370/người"]],
+"Shanghai Pudong International Airport>Noi Bai International Airport Terminal 2":[["Bay","Air China Thượng Hải → Hà Nội, đến Nội Bài 16:55"]],
+};
+const START={
+"Busta Shinjuku":[["Đi bộ","Từ khách sạn đến Busta Shinjuku (cửa Nam ga Shinjuku), khoảng 15 phút"]],
+"Senso-ji":[["Tàu","Từ khách sạn: JR Chuo (màu cam) Shinjuku → Kanda, đổi tuyến Ginza (màu cam, G) đến Asakusa, khoảng 30 phút"]],
+"Maihama Station":[["Tàu","Từ khách sạn: JR Chuo (rapid) Shinjuku → Tokyo, khoảng 15 phút"],["Đi bộ","Trong ga Tokyo đi bộ khoảng 10 phút đến sân ga tuyến Keiyo"],["Tàu","JR Keiyo (màu đỏ hồng) đến Maihama, khoảng 15 phút"]],
+"Fushimi Inari Taisha":[["Tàu","Từ khách sạn: đến ga Kyoto, JR Nara Line 2 ga đến Inari, khoảng 5 phút; cổng đền ngay trước ga"]],
+"Minoh-Kayano Station":[["Đi bộ","Từ khách sạn đến ga Yodoyabashi, khoảng 7 phút"],["Tàu","Tuyến Midosuji (màu đỏ) thẳng đến Minoh-Kayano (ga cuối), khoảng 35 phút"]],
+"Rinku Town Station":[["Tàu","Từ khách sạn: tuyến Midosuji Yodoyabashi → Namba, khoảng 8 phút"],["Tàu","Tàu Nankai (tuyến Airport) Namba → Rinku Town, khoảng 35 phút"]],
+};
+
+const kmOf=(a,b)=>{const A=LL[a.q],B=LL[b.q];if(!A||!B)return null;const r=Math.PI/180,x=Math.sin((B[0]-A[0])*r/2)**2+Math.cos(A[0]*r)*Math.cos(B[0]*r)*Math.sin((B[1]-A[1])*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
+function how(a,b){const k=a.q+'>'+b.q;if(R[k])return R[k];const d=kmOf(a,b);
+ if(d===null)return [['Chưa rõ','Điểm mới thêm: bấm "Xem tuyến trên Google Maps" bên dưới để biết đi bộ hay đi tàu']];
+ if(d<0.05)return [['Đi bộ','Cùng một chỗ']];
+ if(d<1.3)return [['Đi bộ','Khoảng '+Math.max(2,Math.round(d*1.3/4.5*60))+' phút']];
+ return [['Tàu/bus','Cách khoảng '+(d<10?d.toFixed(1).replace('.',','):Math.round(d))+' km đường chim bay. Bấm "Xem tuyến trên Google Maps" để biết tuyến tàu, sân ga, giờ tàu']]}
+const steps=L=>`<ol class="sp">${L.map(([m,t])=>`<li><span class="md md-${{'Đi bộ':'w','Tàu':'t','Bus':'b','Bay':'f','Taxi':'x'}[m]||'u'}">${esc(m)}</span><span>${esc(t)}</span></li>`).join('')}</ol>`;
+function legHTML(a,b,i){return `<div class="how"><div class="hh">Điểm ${i} → điểm ${i+1}</div>${steps(how(a,b))}
+ <a class="gm" href="${dirOpen(a,b)}" target="_blank" rel="noopener">Xem tuyến trên Google Maps (giờ tàu, sân ga)</a>
+ <details class="leg"><summary>Bản đồ chặng này</summary><iframe loading="lazy" title="Bản đồ chặng ${i} đến ${i+1}" data-src="${dirEmbed(a,b)}"></iframe></details></div>`}
 function chips(){document.getElementById('chips').innerHTML=D0.map((d,i)=>`<button class="chip${i===cur?' on':''}" data-i="${i}"><small>${esc(d.c)}</small>Ngày ${i}</button>`).join('')}
 function render(){
  const d=D0[cur],S=stops(cur);
  document.getElementById('day').innerHTML=`<h2>${esc(d.t)}</h2><div class="dsub">${esc(d.s)}</div>
  ${S.length?`<iframe class="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Bản đồ ngày ${cur}" src="${dayEmbed(S)}"></iframe>
  <a class="big" href="${dayOpen(S)}" target="_blank" rel="noopener">Mở cả tuyến trong app Google Maps</a>`:''}
- ${S.map((s,i)=>`${i?`<details class="leg"><summary>Đi tàu từ điểm ${i} đến điểm ${i+1}</summary><iframe loading="lazy" title="Đường đi tàu" data-src="${dirEmbed(S[i-1],s)}"></iframe><a href="${dirOpen(S[i-1],s)}" target="_blank" rel="noopener">Mở chỉ đường chi tiết (tuyến tàu, sân ga, giờ tàu) trong Google Maps</a></details>`:''}
+ ${S.map((s,i)=>`${i?legHTML(S[i-1],s,i):(START[s.q]?`<div class="how"><div class="hh">Từ khách sạn đến điểm 1</div>${steps(START[s.q])}</div>`:'')}
  <div class="st"><div class="row"><span class="num">${i+1}</span><div><div class="tm">${esc(s.t||'')}</div><div class="nm">${esc(s.n)}</div><div class="q">${esc(s.q)}</div></div>
  <div class="tools"><button data-a="up" data-k="${i}" aria-label="Lên">↑</button><button data-a="dn" data-k="${i}" aria-label="Xuống">↓</button><button data-a="rm" data-k="${i}" aria-label="Xoá">✕</button></div></div></div>`).join('')}
  <form class="add" id="add"><b>Thêm điểm vào ngày này</b><input id="an" placeholder="Tên điểm, ví dụ: Tokyo Tower" required><input id="at" placeholder="Giờ (không bắt buộc), ví dụ 15:00"><button>Thêm vào cuối ngày</button></form>`;
