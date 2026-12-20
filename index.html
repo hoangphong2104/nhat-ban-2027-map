@@ -24,6 +24,7 @@ h2{font:700 20px Georgia,serif;margin:6px 0 2px}.dsub{color:var(--mu);font-size:
 .sp li{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.45}
 .md{flex:none;font:700 11px system-ui;padding:3px 7px;border-radius:6px;min-width:52px;text-align:center;margin-top:1px}
 .md-w{background:#E1EBE0;color:#466b46}.md-t{background:#DEE6F3;color:#2f5597}.md-b{background:#F3E4CC;color:#8a5a1d}.md-f{background:#e6e1f3;color:#5b4a99}.md-x{background:#f3eecc;color:#7a6a12}.md-u{background:#eee;color:#666}
+.src{font-size:12px;color:var(--mu);margin:6px 0 0;line-height:1.5}.src a{color:var(--te)}
 .gm{display:inline-block;margin:8px 0 0;font-size:13px;color:var(--te);font-weight:600}
 .seg{width:100%;height:260px;border:0;border-radius:10px;display:block;margin-top:8px;background:#e9e6df}
 
@@ -42,7 +43,7 @@ h2{font:700 20px Georgia,serif;margin:6px 0 2px}.dsub{color:var(--mu);font-size:
 <h1>Nhật Bản 12/3 → 21/3/2027</h1>
 <div class="sub">Bản đồ Google từng ngày. Thêm, bớt, đổi thứ tự điểm thì bản đồ và đường đi tự cập nhật.</div>
 <a class="lk" href="https://claude.ai/artifact/KQiDh4VY9myQyHtQCU21zj" target="_blank" rel="noopener">Mở trang lịch trình đầy đủ (chi phí, mẹo, vé và chỗ ở)</a>
-<p class="note">Các bước đi tàu do Claude soạn và đã đối chiếu một số chặng với hướng dẫn trên mạng. Giờ tàu, giá và số tuyến bus có thể thay đổi, nên trước mỗi chặng hãy bấm mở trong app Google Maps để xem giờ thật.</p>
+<p class="note">Mỗi chặng ghi nguồn đã dùng để kiểm tra (tra tháng 12/2026). Chặng nào chỉ đi bộ ngắn thì lấy theo Google Maps. Giờ tàu, giá vé và tuyến bus có thể đổi, nên trước mỗi chặng hãy mở trong app Google Maps để xem giờ thật.</p>
 <div class="chips" id="chips"></div>
 <div id="day"></div>
 <p class="note">Thay đổi lưu trên máy này. <button class="ghost" id="reset">Khôi phục lịch gốc của ngày này</button></p>
@@ -124,62 +125,103 @@ const enc=encodeURIComponent;
 let cur=0;{const m=/^#ngay-(\d)$/.exec(location.hash);if(m)cur=+m[1]}
 const TIP={};D0.forEach(d=>d.e.forEach(x=>{if(x.q&&x.tip)TIP[x.q]=(TIP[x.q]?TIP[x.q]+' ':'')+x.tip}));
 const stops=i=>ED[i]||D0[i].e.filter(x=>x.q).map(x=>({t:x.t,n:x.n,q:x.q}));
-const GQ={'Hotel Livemax Shinjuku Kabukicho':'東京都新宿区歌舞伎町2丁目33-3'};
 const loc=s=>GQ[s.q]||s.q;
 const dirEmbed=(a,b)=>`https://maps.google.com/maps?saddr=${enc(loc(a))}&daddr=${enc(loc(b))}&dirflg=r&hl=vi&output=embed`;
 const dirOpen=(a,b)=>`https://www.google.com/maps/dir/?api=1&origin=${enc(loc(a))}&destination=${enc(loc(b))}&travelmode=transit`;
 function dayEmbed(S){if(S.length===1)return `https://maps.google.com/maps?q=${enc(S[0].q)}&hl=vi&z=15&output=embed`;
  return `https://maps.google.com/maps?saddr=${enc(loc(S[0]))}&daddr=${S.slice(1).map(s=>enc(loc(s))).join('+to:')}&dirflg=w&hl=vi&output=embed`}
 function dayOpen(S){const o=S[0].q,d=S[S.length-1].q,w=S.slice(1,-1).map(s=>s.q).join('|');return `https://www.google.com/maps/dir/?api=1&origin=${enc(o)}&destination=${enc(d)}${w?'&waypoints='+enc(w):''}`}
+const GM='Google Maps (bản đồ chặng ngay bên dưới)';
+const S_={
+ekitan:['Ekitan: N\'EX giờ chạy và giá vé','https://ekitan.com/en/article/nex-jikoku-ryoukin'],
+narita:['Sân bay Narita: đi từ ga xuống nhà ga T1','https://www.narita-airport.jp/en/access/train/railway-route-1/'],
+nearme:['NearMe: hướng dẫn nhà ga T1 Narita','https://blog.nearme.jp/en/blog/2023-12-24-narita-airport-terminal-1-access-guide/'],
+omoide:['Go Tokyo: Omoide Yokocho','https://www.gotokyo.org/en/spot/63/index.html'],
+kosoku:['Kosokubus: bus Tokyo đi núi Phú Sĩ','https://kosokubus.com/en/special/tokyo_kawaguchiko.html'],
+fujikyu:['Wikipedia: tuyến Fujikyuko','https://www.wikipedia.com/wiki/Fujikyuko_Line'],
+jg:['japan-guide: chùa Chureito','https://japan-guide.com/e/e6917.html'],
+red:['Trvlogue: bus Red Line đi công viên Oishi','https://www.trvlogue.com/en/kawaguchiko-oishi-park-bus'],
+mlit:['MLIT: đi bus quanh Ngũ Hồ Phú Sĩ','https://www.mlit.go.jp/tagengo-db/en/R1-00168.html'],
+lawson:['isfujivisible: chỗ chụp Lawson Phú Sĩ','https://isfujivisible.com/blog/mount-fuji-lawson-photo-spot'],
+asakusa:['asakusastation.com: tuyến Ginza','https://www.asakusastation.com/tokyo-metro-ginza-line/'],
+r2r:['Rome2rio: chùa Senso-ji đến đền Meiji','https://www.rome2rio.com/s/Sens%C5%8D-ji/Meiji-Shrine'],
+metro:['Tokyo Metro: các ga tuyến Ginza','https://www.tokyometro.jp/lang_en/station/line_ginza/index.html'],
+cheapo:['Tokyo Cheapo: đi bộ Shibuya, Harajuku, Meiji','https://tokyocheapo.com/itineraries/shibuya-to-harajuku-meiji-jingu-walking-tour'],
+jg2:['japan-guide: lịch trình Tây Tokyo','https://www.japan-guide.com/e/e3051_west_tokyo_full.html'],
+tobu:['Tobu: cách đến Asakusa','https://www.tobu.co.jp/en/access/asakusa/'],
+mile:['MileAsia: Asakusa đến Shinjuku','https://mileasia.com/japan/asakusa-to-shinjuku/'],
+tdr:['Tokyo Disney Resort: đi bằng tàu hoặc bus','https://www.tokyodisneyresort.jp/en/tdl/access/railway_bus'],
+vip:['VIP Liner: phòng chờ Kyoto (trang chính thức)','https://vipliner.biz/map/lounge-kyoto/'],
+kbus:['Kyoto Travel: từ ga Kyoto đến chùa Kiyomizu','https://kyoto.travel/en/see-and-do/Kyoto_Station_to_Kiyomizu_Temple.html'],
+kbus2:['Kyoto Travel: tránh tắc đường khi đi Kiyomizu','https://kyoto.travel/en/travel-inspiration/getting-from-kyoto-station-to-kiyomizu-temple-while-avoiding-heavy-traffic/'],
+ponto:['LIVE JAPAN: Pontocho','https://livejapan.com/en/in-kansai/in-pref-kyoto/in-gion_kawaramachi_kiyomizu-dera-temple/spot-lj0009614/'],
+inside:['Inside Kyoto: Pontocho','https://www.insidekyoto.com/pontocho-alley'],
+inari:['kyotostation.com: JR Nara Line đi Inari','https://www.kyotostation.com/traveling-from-kyoto-station-to-inari/'],
+keihan:['osakastation.com: tuyến Keihan Main Line','https://www.osakastation.com/the-keihan-main-line-traveling-to-kyoto-from-yodoyabashi-station/'],
+shichijo:['Wikipedia: ga Shichijo (các loại tàu dừng)','https://en.wikipedia.com/wiki/Shichij%C5%8D%20Station'],
+dotonbori:['Osaka Info: lịch trình khu Minami','https://osaka-info.jp/en/modelcourse/course-enjoy-minami/index.html'],
+midosuji:['Wikipedia: tuyến Midosuji','https://www.wikipedia.com/wiki/Midosuji_Line'],
+kitakyu:['Wikipedia: Kita-Osaka Kyuko (nối dài đến Minoh-Kayano)','https://en.wikipedia.com/wiki/Namboku_Line_(Osaka)'],
+katsuo:['enjoy-osaka-kyoto-kobe: cách đến chùa Katsuo-ji','https://enjoy-osaka-kyoto-kobe.com/article/a/katsuoji-access/'],
+gtn:['GTN Magazine: Katsuo-ji','https://www.gtn.co.jp/magazine/en_us/article81/'],
+shinsekai:['Osaka Info: lịch trình Shinsekai','https://osaka-info.jp/en/modelcourse/course-shinsekai/'],
+gltjp:['GLTJP: tháp Tsutenkaku','https://www.gltjp.com/en/article/item/20340/'],
+rinkuR:['Rome2rio: Namba đến Rinku Premium Outlets','https://www.rome2rio.com/s/Namba-Subway/Rinku-Premium-Outlets'],
+rinku:['Osaka Info: Rinku Premium Outlets','https://osaka-info.jp/en/spot/rinku-premium-outlets/'],
+nankaiR:['Nankai: ga Rinku Town','https://www.nankai.co.jp/en_railway/traffic/station/rinkutown.html'],
+};
+const GQ={'Hotel Livemax Shinjuku Kabukicho':'東京都新宿区歌舞伎町2丁目33-3','VIP Liner Kyoto Lounge':'京都府京都市南区西九条鳥居口町6'};
+// mỗi chặng: s = các bước, r = nguồn
 const R={
-"Noi Bai International Airport Terminal 2>Shanghai Pudong International Airport Terminal 2":[["Bay","Air China CA704, 12:25 → 16:30 (giờ Thượng Hải)"]],
-"Narita International Airport Terminal 1>Narita Airport Terminal 1 Station":[["Đi bộ","Theo biển \"Railways\" xuống tầng B1, khoảng 5 phút"]],
-"Narita Airport Terminal 1 Station>Hotel Livemax Shinjuku Kabukicho":[["Tàu","Narita Express (N'EX) thẳng đến ga Shinjuku, khoảng 80–90 phút, ~¥3.250/người"],["Đi bộ","Ra cửa Đông (East Exit), đi lên Kabukicho khoảng 8–10 phút"]],
-"Hotel Livemax Shinjuku Kabukicho>Omoide Yokocho Shinjuku":[["Đi bộ","Băng qua phía bắc ga Shinjuku sang cửa Tây (West Exit), khoảng 8–10 phút"]],
-"Busta Shinjuku>Chureito Pagoda":[["Bus","Bus cao tốc từ Busta Shinjuku (tầng 4) đến ga Kawaguchiko, khoảng 1 tiếng 50 phút"],["Tàu","Tàu Fujikyu từ Kawaguchiko đến ga Shimoyoshida (ga thứ 4), khoảng 10 phút, ¥310/người"],["Đi bộ","Khoảng 10 phút đến đền Arakura Sengen, rồi leo khoảng 400 bậc thang lên chùa (tổng 20–30 phút)"]],
-"Chureito Pagoda>Kawaguchiko Station":[["Đi bộ","Xuống lại ga Shimoyoshida, khoảng 15 phút"],["Tàu","Tàu Fujikyu về ga Kawaguchiko, khoảng 10 phút"]],
-"Kawaguchiko Station>Oishi Park Lake Kawaguchi":[["Bus","Bus Retro tuyến Kawaguchiko (Red Line) đến bến Kawaguchiko Natural Living Center, khoảng 25 phút"]],
-"Oishi Park Lake Kawaguchi>Lawson Kawaguchiko Station Mae":[["Bus","Bus Retro về ga Kawaguchiko, khoảng 25 phút"],["Đi bộ","Từ ga đi bộ khoảng 5 phút đến Lawson"]],
-"Lawson Kawaguchiko Station Mae>Hotel Livemax Shinjuku Kabukicho":[["Đi bộ","Về ga Kawaguchiko, khoảng 5 phút"],["Bus","Bus cao tốc về Busta Shinjuku, khoảng 2 tiếng (chiều tối dễ tắc đường)"],["Đi bộ","Từ Busta về Kabukicho khoảng 15 phút"]],
-"Senso-ji>Nakamise Shopping Street":[["Đi bộ","Đi qua cổng Hozomon ra phố Nakamise, khoảng 3 phút"]],
-"Nakamise Shopping Street>Meiji Jingu":[["Đi bộ","Đến ga Asakusa (tuyến Ginza), khoảng 5 phút"],["Tàu","Tuyến Ginza (màu cam, G) từ Asakusa đến Omotesando, khoảng 30 phút"],["Tàu","Đổi tuyến Chiyoda (màu xanh lá, C), 1 ga đến Meiji-jingumae 〈Harajuku〉"],["Đi bộ","Vào cổng đền Meiji, khoảng 10 phút"]],
-"Meiji Jingu>Takeshita Street":[["Đi bộ","Ra cổng phía ga Harajuku, sang đường là phố Takeshita, khoảng 10 phút"]],
-"Takeshita Street>Shibuya Scramble Crossing":[["Tàu","JR Yamanote từ Harajuku đến Shibuya (1 ga), khoảng 3 phút"],["Đi bộ","Hoặc đi bộ dọc Meiji-dori khoảng 20 phút"]],
-"Maihama Station>Tokyo Disneyland Bus Terminal":[["Đi bộ","Ra cửa phía Nam ga Maihama, khoảng 5 phút"]],
-"Tokyo Disneyland Bus Terminal>Tokyo Disneyland":[["Đi bộ","Khoảng 3 phút đến cổng vào"]],
-"Tokyo Disneyland>Tokyo Disneyland Bus Terminal":[["Đi bộ","Ra cổng, lấy vali ở tủ khoá, khoảng 5–10 phút. Có mặt trước 20:45"]],
-"VIP Liner Kyoto Lounge>Kimono rental Kiyomizu-zaka Kyoto":[["Đi bộ","Đến bến xe bus trước ga Kyoto (cửa Karasuma), khoảng 5–10 phút"],["Bus","Bus thành phố số 206 (hoặc 100) đến bến Gojo-zaka, khoảng 15–20 phút, ¥230/người"],["Đi bộ","Lên dốc Kiyomizu-zaka khoảng 10 phút"]],
-"Kimono rental Kiyomizu-zaka Kyoto>Kiyomizu-dera":[["Đi bộ","Lên hết dốc Kiyomizu-zaka, khoảng 5 phút"]],
-"Kiyomizu-dera>Hotel Livemax BUDGET Kyoto Gojo":[["Đi bộ","Xuống dốc đến bến Gojo-zaka, khoảng 10 phút"],["Taxi","Taxi khoảng 10–15 phút, ~¥1.500–2.000 (đỡ mệt khi đang mặc kimono). Đi bus thì xem tuyến trên Google Maps"]],
-"Hotel Livemax BUDGET Kyoto Gojo>Pontocho Alley":[["Đi bộ","Đến ga Gojo (tuyến Karasuma), khoảng 10 phút"],["Tàu","Tàu điện ngầm Karasuma 1 ga đến Shijo"],["Đi bộ","Đi về phía sông Kamo đến Pontocho, khoảng 12 phút"]],
-"Fushimi Inari Taisha>Yodoyabashi Station":[["Tàu","JR Nara Line từ ga Inari về ga Kyoto (5 phút), về khách sạn lấy vali"],["Tàu","Tàu Keihan (chuyến Limited Express) từ ga Shichijo đến Yodoyabashi, khoảng 50 phút, ~¥430/người"]],
-"Yodoyabashi Station>Hotel Livemax Osaka Yodoyabashi":[["Đi bộ","Khoảng 7–8 phút"]],
-"Hotel Livemax Osaka Yodoyabashi>Dotonbori Glico Sign":[["Đi bộ","Đến ga Yodoyabashi, khoảng 7 phút"],["Tàu","Tuyến Midosuji (màu đỏ, M) đến Namba, 3 ga, khoảng 8 phút"],["Đi bộ","Đến cầu Ebisubashi xem biển Glico, khoảng 5 phút"]],
-"Dotonbori Glico Sign>Shinsaibashi-suji Shopping Street":[["Đi bộ","Đi lên phía Bắc qua cầu Ebisubashi, khoảng 3 phút"]],
-"Minoh-Kayano Station>Katsuo-ji Temple":[["Bus","Bus Hankyu tuyến 30 từ bến số 8 ga Minoh-Kayano lên Katsuo-ji, khoảng 25 phút, 2–3 chuyến/giờ. Từ 1/10/2026 tuyến này không nhận tiền mặt, trả bằng Suica"],["Taxi","Hoặc taxi khoảng 15 phút, ~¥2.500"]],
-"Katsuo-ji Temple>Hotel Livemax Osaka Yodoyabashi":[["Bus","Bus Hankyu tuyến 30 về ga Minoh-Kayano, khoảng 25 phút"],["Tàu","Tuyến Midosuji (màu đỏ) thẳng về Yodoyabashi, khoảng 35 phút"],["Đi bộ","Về khách sạn khoảng 7 phút"]],
-"Hotel Livemax Osaka Yodoyabashi>Shinsekai Osaka":[["Tàu","Tuyến Midosuji từ Yodoyabashi đến Dobutsuen-mae, khoảng 12 phút"],["Đi bộ","Khoảng 5 phút vào khu Shinsekai"]],
-"Shinsekai Osaka>Tsutenkaku Tower":[["Đi bộ","Khoảng 2 phút"]],
-"Rinku Town Station>Rinku Premium Outlets":[["Đi bộ","Theo cầu đi bộ ra biển, khoảng 7 phút"]],
-"Rinku Premium Outlets>Kansai International Airport Terminal 1":[["Đi bộ","Về ga Rinku Town, khoảng 7 phút"],["Tàu","Tàu Nankai hoặc JR 1 ga đến Kansai Airport, khoảng 6 phút, ~¥370/người"]],
-"Shanghai Pudong International Airport>Noi Bai International Airport Terminal 2":[["Bay","Air China Thượng Hải → Hà Nội, đến Nội Bài 16:55"]],
+"Noi Bai International Airport Terminal 2>Shanghai Pudong International Airport Terminal 2":{s:[["Bay","Air China CA704, 12:25 → 16:30 (giờ Thượng Hải)"]],r:['Vé Air China của bạn']},
+"Narita International Airport Terminal 1>Narita Airport Terminal 1 Station":{s:[["Đi bộ","Ra khỏi khu đến, đi thang cuốn xuống tầng B1 là ga. Quầy JR East ở bên phải, quầy Keisei ở bên trái"]],r:['nearme','narita']},
+"Narita Airport Terminal 1 Station>Hotel Livemax Shinjuku Kabukicho":{s:[["Tàu","Narita Express (N'EX) thẳng đến ga Shinjuku, khoảng 1 tiếng 20 – 1 tiếng 40 phút, ghế thường có đặt chỗ ¥3.330/người (giá tháng 3/2026)"],["Đi bộ","Từ ga Shinjuku lên khách sạn ở 2-33-3 Kabukicho, xem đường trên bản đồ"]],r:['ekitan',GM]},
+"Hotel Livemax Shinjuku Kabukicho>Omoide Yokocho Shinjuku":{s:[["Đi bộ","Đi về ga Shinjuku, sang cửa Tây (West Exit). Omoide Yokocho cách cửa Tây khoảng 2–5 phút"]],r:['omoide',GM]},
+"Busta Shinjuku>Chureito Pagoda":{s:[["Bus","Bus cao tốc ở tầng 4 Busta Shinjuku (nối thẳng cửa Nam ga Shinjuku) đến ga Kawaguchiko, khoảng 1 tiếng 45 phút, ¥2.200/người. Có thể chậm hơn nếu tắc đường"],["Tàu","Tàu Fujikyu từ Kawaguchiko đến ga Shimoyoshida, khoảng 10 phút, ¥310/người"],["Đi bộ","Khoảng 10 phút đến đền Arakura Sengen, rồi lên dốc khoảng 400 bậc thang đến chùa. Tổng cộng 20–30 phút"]],r:['kosoku','fujikyu','jg']},
+"Chureito Pagoda>Kawaguchiko Station":{s:[["Đi bộ","Xuống lại ga Shimoyoshida, khoảng 15–20 phút"],["Tàu","Tàu Fujikyu về ga Kawaguchiko, khoảng 10 phút, ¥310/người"]],r:['jg','fujikyu']},
+"Kawaguchiko Station>Oishi Park Lake Kawaguchi":{s:[["Bus","Bus Red Line ở bến số 1 trước ga Kawaguchiko, đi đến bến cuối số 20 (Kawaguchiko Natural Living Center), khoảng 30 phút. Trả bằng Suica hoặc tiền mặt"]],r:['red','mlit']},
+"Oishi Park Lake Kawaguchi>Lawson Kawaguchiko Station Mae":{s:[["Bus","Bus Red Line về ga Kawaguchiko, khoảng 30 phút"],["Đi bộ","Lawson cách ga khoảng 2–3 phút về phía Tây. Chỗ chụp ảnh ở bên kia đường, qua ở đèn tín hiệu"]],r:['red','lawson']},
+"Lawson Kawaguchiko Station Mae>Hotel Livemax Shinjuku Kabukicho":{s:[["Đi bộ","Về ga Kawaguchiko, khoảng 3 phút"],["Bus","Bus cao tốc về Busta Shinjuku, khoảng 1 tiếng 45 phút (chiều tối dễ tắc đường), ¥2.200/người"],["Đi bộ","Từ Busta về khách sạn, xem đường trên bản đồ"]],r:['lawson','kosoku',GM]},
+"Senso-ji>Nakamise Shopping Street":{s:[["Đi bộ","Phố Nakamise nằm ngay trước cổng chùa, đi bộ vài phút"]],r:[GM]},
+"Nakamise Shopping Street>Meiji Jingu":{s:[["Đi bộ","Đến ga Asakusa (tuyến Ginza), vài phút"],["Tàu","Tuyến Ginza (màu cam, G) từ Asakusa đến Omotesando, khoảng 30 phút, ~¥240/người"],["Tàu","Đổi tuyến Chiyoda (màu xanh lá, C), 1 ga đến Meiji-jingumae (gần ga Harajuku)"],["Đi bộ","Đền Meiji cách ga Harajuku khoảng 1 phút đến cổng torii, vào đến điện chính mất thêm 10 phút"]],r:['asakusa','r2r','metro','cheapo']},
+"Meiji Jingu>Takeshita Street":{s:[["Đi bộ","Ra cổng phía ga Harajuku, phố Takeshita ở cửa Takeshita của ga, khoảng 5 phút"]],r:['jg2','cheapo']},
+"Takeshita Street>Shibuya Scramble Crossing":{s:[["Tàu","JR Yamanote từ Harajuku đến Shibuya (1 ga), khoảng 2–4 phút, ~¥150/người"],["Đi bộ","Hoặc đi bộ qua phố Cat Street ra Meiji-dori, khoảng 20 phút"]],r:['cheapo']},
+"Maihama Station>Tokyo Disneyland Bus Terminal":{s:[["Đi bộ","Từ ga Maihama đến khu cổng Disneyland khoảng 5 phút"]],r:['tdr',GM]},
+"Tokyo Disneyland Bus Terminal>Tokyo Disneyland":{s:[["Đi bộ","Vài phút đến cổng vào"]],r:['tdr',GM]},
+"Tokyo Disneyland>Tokyo Disneyland Bus Terminal":{s:[["Đi bộ","Ra cổng, lấy vali ở tủ khoá rồi đến bến xe đêm. Có mặt trước 20:45"]],r:[GM]},
+"VIP Liner Kyoto Lounge>Kimono rental Kiyomizu-zaka Kyoto":{s:[["Đi bộ","Phòng chờ cách cửa Hachijo phía Tây ga Kyoto khoảng 5 phút. Đi xuyên ga sang bến xe bus ở cửa Karasuma (phía Bắc)"],["Bus","Bus thành phố số 206 đến bến Gojo-zaka, khoảng 16 phút. Bus nhanh EX100 chỉ chạy cuối tuần và ngày lễ, 17/3 là thứ Tư nên không có"],["Đi bộ","Lên dốc Gojo-zaka / Kiyomizu-zaka khoảng 10–15 phút"]],r:['vip','kbus','kbus2']},
+"Kimono rental Kiyomizu-zaka Kyoto>Kiyomizu-dera":{s:[["Đi bộ","Lên hết dốc Kiyomizu-zaka, vài phút"]],r:[GM]},
+"Kiyomizu-dera>Hotel Livemax BUDGET Kyoto Gojo":{s:[["Taxi","Taxi khoảng 10–15 phút, ~¥1.500–2.000 (đỡ mệt khi đang mặc kimono)"],["Bus","Đi bus thì bến Gojo-zaka A rất đông người chờ bus 206; mùa đông khách bến A có thể đóng, phải sang bến Kiyomizu-michi D. Xem tuyến trên bản đồ"]],r:['kbus2',GM]},
+"Hotel Livemax BUDGET Kyoto Gojo>Pontocho Alley":{s:[["Tàu","Tàu điện ngầm Karasuma từ ga Gojo 1 ga đến Shijo, đổi tàu Hankyu 1 ga đến Kyoto-kawaramachi"],["Đi bộ","Từ cửa 1A ga Kyoto-kawaramachi đến Pontocho khoảng 2 phút"]],r:['ponto','inside']},
+"Fushimi Inari Taisha>Yodoyabashi Station":{s:[["Tàu","JR Nara Line (tàu thường, local) từ ga Inari về ga Kyoto, khoảng 5 phút, ~¥150/người. Về khách sạn lấy vali"],["Tàu","Tàu Keihan Main Line từ ga Shichijo đến Yodoyabashi, khoảng 45–50 phút, ¥490/người. Chọn chuyến có dừng ga Shichijo (xem bảng giờ ở ga)"]],r:['inari','keihan','shichijo']},
+"Yodoyabashi Station>Hotel Livemax Osaka Yodoyabashi":{s:[["Đi bộ","Khách sạn ở Awajimachi 2-chome, đi bộ vài phút từ ga"]],r:[GM]},
+"Hotel Livemax Osaka Yodoyabashi>Dotonbori Glico Sign":{s:[["Tàu","Tuyến Midosuji (màu đỏ, M) từ Yodoyabashi đến Namba (3 ga), khoảng 6–10 phút"],["Đi bộ","Ra cửa 14 ga Namba, đi khoảng 5 phút đến cầu Ebisubashi xem biển Glico"]],r:['midosuji','dotonbori']},
+"Dotonbori Glico Sign>Shinsaibashi-suji Shopping Street":{s:[["Đi bộ","Từ cầu Ebisubashi đi thẳng lên phía Bắc là vào phố Shinsaibashi-suji"]],r:['dotonbori']},
+"Minoh-Kayano Station>Katsuo-ji Temple":{s:[["Bus","Bus Hankyu tuyến 30 ở bến số 8 ga Minoh-Kayano lên Katsuo-ji, khoảng 25 phút, 2–3 chuyến mỗi giờ. Từ 1/10/2026 tuyến này không nhận tiền mặt, trả bằng Suica"],["Taxi","Hoặc taxi, xem giá và đường trên bản đồ"]],r:['katsuo','gtn']},
+"Katsuo-ji Temple>Hotel Livemax Osaka Yodoyabashi":{s:[["Bus","Bus Hankyu tuyến 30 về ga Minoh-Kayano, khoảng 25 phút"],["Tàu","Tuyến Midosuji đi thẳng về Yodoyabashi, không phải đổi tàu"],["Đi bộ","Về khách sạn vài phút"]],r:['katsuo','kitakyu']},
+"Hotel Livemax Osaka Yodoyabashi>Shinsekai Osaka":{s:[["Tàu","Tuyến Midosuji từ Yodoyabashi đến Dobutsuen-mae"],["Đi bộ","Ra cửa 1, khoảng 6 phút đến Shinsekai"]],r:['shinsekai','gltjp']},
+"Shinsekai Osaka>Tsutenkaku Tower":{s:[["Đi bộ","Tháp Tsutenkaku nằm giữa khu Shinsekai, vài phút"]],r:['gltjp']},
+"Rinku Town Station>Rinku Premium Outlets":{s:[["Đi bộ","Khoảng 5–6 phút"]],r:['rinku','nankaiR']},
+"Rinku Premium Outlets>Kansai International Airport Terminal 1":{s:[["Đi bộ","Về ga Rinku Town, khoảng 5–6 phút"],["Tàu","Tàu Nankai hoặc JR 1 ga đến Kansai Airport, khoảng 6 phút"]],r:['rinku','nankaiR']},
+"Shanghai Pudong International Airport>Noi Bai International Airport Terminal 2":{s:[["Bay","Air China Thượng Hải → Hà Nội, đến Nội Bài 16:55"]],r:['Vé Air China của bạn']},
 };
 const START={
-"Busta Shinjuku":[["Đi bộ","Từ khách sạn đến Busta Shinjuku (cửa Nam ga Shinjuku), khoảng 15 phút"]],
-"Senso-ji":[["Tàu","Từ khách sạn: JR Chuo (màu cam) Shinjuku → Kanda, đổi tuyến Ginza (màu cam, G) đến Asakusa, khoảng 30 phút"]],
-"Maihama Station":[["Tàu","Từ khách sạn: JR Chuo (rapid) Shinjuku → Tokyo, khoảng 15 phút"],["Đi bộ","Trong ga Tokyo đi bộ khoảng 10 phút đến sân ga tuyến Keiyo"],["Tàu","JR Keiyo (màu đỏ hồng) đến Maihama, khoảng 15 phút"]],
-"Fushimi Inari Taisha":[["Tàu","Từ khách sạn: đến ga Kyoto, JR Nara Line 2 ga đến Inari, khoảng 5 phút; cổng đền ngay trước ga"]],
-"Minoh-Kayano Station":[["Đi bộ","Từ khách sạn đến ga Yodoyabashi, khoảng 7 phút"],["Tàu","Tuyến Midosuji (màu đỏ) thẳng đến Minoh-Kayano (ga cuối), khoảng 35 phút"]],
-"Rinku Town Station":[["Tàu","Từ khách sạn: tuyến Midosuji Yodoyabashi → Namba, khoảng 8 phút"],["Tàu","Tàu Nankai (tuyến Airport) Namba → Rinku Town, khoảng 35 phút"]],
+"Busta Shinjuku":{s:[["Đi bộ","Busta Shinjuku nối thẳng với cửa Nam ga Shinjuku, bus đi ở tầng 4"]],r:['kosoku',GM]},
+"Senso-ji":{s:[["Tàu","JR Chuo từ Shinjuku đến Kanda, khoảng 13 phút"],["Tàu","Đổi tuyến Ginza (màu cam, G) đến Asakusa, khoảng 10 phút. Cả chặng khoảng 25–35 phút, ~¥340/người"]],r:['tobu','mile']},
+"Maihama Station":{s:[["Tàu","JR Chuo từ Shinjuku đến Tokyo, khoảng 14 phút"],["Đi bộ","Trong ga Tokyo đi bộ đến sân ga tuyến Keiyo, khoảng 5–15 phút (đường hầm dài)"],["Tàu","JR Keiyo đến Maihama, khoảng 15 phút"]],r:['tdr']},
+"Fushimi Inari Taisha":{s:[["Tàu","Từ ga Kyoto đi JR Nara Line (chỉ tàu local dừng) đến ga Inari, khoảng 5 phút, ~¥150/người; cổng đền ngay trước ga"]],r:['inari']},
+"Minoh-Kayano Station":{s:[["Tàu","Tuyến Midosuji từ Yodoyabashi, chọn chuyến ghi đích \"Minoh-kayano\", đi thẳng đến ga cuối, không đổi tàu"]],r:['kitakyu','midosuji']},
+"Rinku Town Station":{s:[["Tàu","Tuyến Midosuji Yodoyabashi → Namba, khoảng 6–10 phút"],["Tàu","Tàu Nankai từ Namba đến Rinku Town, khoảng 36 phút, ~¥600–700/người"]],r:['midosuji','rinkuR']},
 };
 
+
 const kmOf=(a,b)=>{const A=LL[a.q],B=LL[b.q];if(!A||!B)return null;const r=Math.PI/180,x=Math.sin((B[0]-A[0])*r/2)**2+Math.cos(A[0]*r)*Math.cos(B[0]*r)*Math.sin((B[1]-A[1])*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
-function how(a,b){const k=a.q+'>'+b.q;if(R[k])return R[k];const d=kmOf(a,b);
- if(d===null)return [['Chưa rõ','Điểm mới thêm: bấm "Xem tuyến trên Google Maps" bên dưới để biết đi bộ hay đi tàu']];
- if(d<0.05)return [['Đi bộ','Cùng một chỗ']];
- if(d<1.3)return [['Đi bộ','Khoảng '+Math.max(2,Math.round(d*1.3/4.5*60))+' phút']];
- return [['Tàu/bus','Cách khoảng '+(d<10?d.toFixed(1).replace('.',','):Math.round(d))+' km đường chim bay. Bấm "Xem tuyến trên Google Maps" để biết tuyến tàu, sân ga, giờ tàu']]}
-const steps=L=>`<ol class="sp">${L.map(([m,t])=>`<li><span class="md md-${{'Đi bộ':'w','Tàu':'t','Bus':'b','Bay':'f','Taxi':'x'}[m]||'u'}">${esc(m)}</span><span>${esc(t)}</span></li>`).join('')}</ol>`;
+function how(a,b){const k=a.q+'>'+b.q;if(R[k])return R[k];const F=x=>({s:x,r:[GM]});const d=kmOf(a,b);
+ if(d===null)return F([['Chưa rõ','Điểm mới thêm: xem bản đồ và link Google Maps bên dưới để biết đi bộ hay đi tàu']]);
+ if(d<0.05)return F([['Đi bộ','Cùng một chỗ']]);
+ if(d<1.3)return F([['Đi bộ','Khoảng '+Math.max(2,Math.round(d*1.3/4.5*60))+' phút (ước tính theo khoảng cách)']]);
+ return F([['Tàu/bus','Cách khoảng '+(d<10?d.toFixed(1).replace('.',','):Math.round(d))+' km đường chim bay. Xem tuyến tàu trên bản đồ và link Google Maps bên dưới']])}
+const steps=H=>`<ol class="sp">${H.s.map(([m,t])=>`<li><span class="md md-${{'Đi bộ':'w','Tàu':'t','Bus':'b','Bay':'f','Taxi':'x'}[m]||'u'}">${esc(m)}</span><span>${esc(t)}</span></li>`).join('')}</ol><div class="src">Nguồn: ${H.r.map(x=>S_[x]?`<a href="${S_[x][1]}" target="_blank" rel="noopener">${esc(S_[x][0])}</a>`:esc(x)).join(' · ')}</div>`;
 function legHTML(a,b,i){return `<div class="how"><div class="hh">Điểm ${i} → điểm ${i+1}</div>${steps(how(a,b))}
  ${segMap(a,b,'Bản đồ chặng '+i+' đến '+(i+1))}</div>`}
 const HOTEL={d2:'Hotel Livemax Shinjuku Kabukicho',d3:'Hotel Livemax Shinjuku Kabukicho',d4:'Hotel Livemax Shinjuku Kabukicho',d6:'Hotel Livemax BUDGET Kyoto Gojo',d7:'Hotel Livemax Osaka Yodoyabashi',d8:'Hotel Livemax Osaka Yodoyabashi'};
