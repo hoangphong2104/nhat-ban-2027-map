@@ -25,7 +25,7 @@ h2{font:700 20px Georgia,serif;margin:6px 0 2px}.dsub{color:var(--mu);font-size:
 .md{flex:none;font:700 11px system-ui;padding:3px 7px;border-radius:6px;min-width:52px;text-align:center;margin-top:1px}
 .md-w{background:#E1EBE0;color:#466b46}.md-t{background:#DEE6F3;color:#2f5597}.md-b{background:#F3E4CC;color:#8a5a1d}.md-f{background:#e6e1f3;color:#5b4a99}.md-x{background:#f3eecc;color:#7a6a12}.md-u{background:#eee;color:#666}
 .gm{display:inline-block;margin:8px 0 0;font-size:13px;color:var(--te);font-weight:600}
-.leg{margin:4px 0 0}
+.seg{width:100%;height:260px;border:0;border-radius:10px;display:block;margin-top:8px;background:#e9e6df}
 
 .leg summary{cursor:pointer;color:var(--te);font-weight:600;font-size:13.5px;min-height:40px;display:flex;align-items:center}
 .leg iframe{width:100%;height:300px;border:0;border-radius:10px;display:block}
@@ -119,7 +119,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const enc=encodeURIComponent;
 let cur=0;{const m=/^#ngay-(\d)$/.exec(location.hash);if(m)cur=+m[1]}
 const stops=i=>ED[i]||D0[i].e.filter(x=>x.q).map(x=>({t:x.t,n:x.n,q:x.q}));
-const loc=s=>LL[s.q]?LL[s.q].join(','):s.q;
+const loc=s=>s.q;
 const dirEmbed=(a,b)=>`https://maps.google.com/maps?saddr=${enc(loc(a))}&daddr=${enc(loc(b))}&dirflg=r&hl=vi&output=embed`;
 const dirOpen=(a,b)=>`https://www.google.com/maps/dir/?api=1&origin=${enc(a.q)}&destination=${enc(b.q)}&travelmode=transit`;
 function dayEmbed(S){if(S.length===1)return `https://maps.google.com/maps?q=${enc(S[0].q)}&hl=vi&z=15&output=embed`;
@@ -175,15 +175,17 @@ function how(a,b){const k=a.q+'>'+b.q;if(R[k])return R[k];const d=kmOf(a,b);
  return [['Tàu/bus','Cách khoảng '+(d<10?d.toFixed(1).replace('.',','):Math.round(d))+' km đường chim bay. Bấm "Xem tuyến trên Google Maps" để biết tuyến tàu, sân ga, giờ tàu']]}
 const steps=L=>`<ol class="sp">${L.map(([m,t])=>`<li><span class="md md-${{'Đi bộ':'w','Tàu':'t','Bus':'b','Bay':'f','Taxi':'x'}[m]||'u'}">${esc(m)}</span><span>${esc(t)}</span></li>`).join('')}</ol>`;
 function legHTML(a,b,i){return `<div class="how"><div class="hh">Điểm ${i} → điểm ${i+1}</div>${steps(how(a,b))}
- <a class="gm" href="${dirOpen(a,b)}" target="_blank" rel="noopener">Xem tuyến trên Google Maps (giờ tàu, sân ga)</a>
- <details class="leg"><summary>Bản đồ chặng này</summary><iframe loading="lazy" title="Bản đồ chặng ${i} đến ${i+1}" data-src="${dirEmbed(a,b)}"></iframe></details></div>`}
+ ${segMap(a,b,'Bản đồ chặng '+i+' đến '+(i+1))}</div>`}
+const HOTEL={d2:'Hotel Livemax Shinjuku Kabukicho',d3:'Hotel Livemax Shinjuku Kabukicho',d4:'Hotel Livemax Shinjuku Kabukicho',d6:'Hotel Livemax BUDGET Kyoto Gojo',d7:'Hotel Livemax Osaka Yodoyabashi',d8:'Hotel Livemax Osaka Yodoyabashi'};
+const segMap=(a,b,t)=>`<iframe class="seg" loading="lazy" title="${esc(t)}" src="${dirEmbed(a,b)}"></iframe><a class="gm" href="${dirOpen(a,b)}" target="_blank" rel="noopener">Mở chặng này trong app Google Maps (giờ tàu, sân ga)</a>`;
+function startHTML(s){const h=HOTEL[D0[cur].k];if(!h||h===s.q)return '';const a={q:h};
+ return `<div class="how"><div class="hh">Từ khách sạn đến điểm 1</div>${steps(START[s.q]||how(a,s))}${segMap(a,s,'Bản đồ từ khách sạn đến điểm 1')}</div>`}
 function chips(){document.getElementById('chips').innerHTML=D0.map((d,i)=>`<button class="chip${i===cur?' on':''}" data-i="${i}"><small>${esc(d.c)}</small>Ngày ${i}</button>`).join('')}
 function render(){
  const d=D0[cur],S=stops(cur);
  document.getElementById('day').innerHTML=`<h2>${esc(d.t)}</h2><div class="dsub">${esc(d.s)}</div>
- ${S.length?`<iframe class="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Bản đồ ngày ${cur}" src="${dayEmbed(S)}"></iframe>
- <a class="big" href="${dayOpen(S)}" target="_blank" rel="noopener">Mở cả tuyến trong app Google Maps</a>`:''}
- ${S.map((s,i)=>`${i?legHTML(S[i-1],s,i):(START[s.q]?`<div class="how"><div class="hh">Từ khách sạn đến điểm 1</div>${steps(START[s.q])}</div>`:'')}
+ <p class="note" style="margin:4px 0 14px">Mỗi chặng có bản đồ Google đi tàu riêng ngay bên dưới.</p>
+ ${S.map((s,i)=>`${i?legHTML(S[i-1],s,i):startHTML(s)}
  <div class="st"><div class="row"><span class="num">${i+1}</span><div><div class="tm">${esc(s.t||'')}</div><div class="nm">${esc(s.n)}</div><div class="q">${esc(s.q)}</div></div>
  <div class="tools"><button data-a="up" data-k="${i}" aria-label="Lên">↑</button><button data-a="dn" data-k="${i}" aria-label="Xuống">↓</button><button data-a="rm" data-k="${i}" aria-label="Xoá">✕</button></div></div></div>`).join('')}
  <form class="add" id="add"><b>Thêm điểm vào ngày này</b><input id="an" placeholder="Tên điểm, ví dụ: Tokyo Tower" required><input id="at" placeholder="Giờ (không bắt buộc), ví dụ 15:00"><button>Thêm vào cuối ngày</button></form>`;
