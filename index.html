@@ -65,7 +65,7 @@ nav.bot{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(255,25
 <section class="panel on" id="p-plan">
 <div class="chips" id="chips"></div>
 <div id="day"></div>
-<p class="note">Các bước đi tàu đã đối chiếu nguồn (tra tháng 12/2026). Trước mỗi chặng nên mở trong app Google Maps để xem giờ tàu thật. Ghi chép và số tiền bạn nhập được lưu trên máy này.</p>
+<p class="note">Trước mỗi chặng nên mở trong app Google Maps để xem giờ tàu thật. Ghi chép và số tiền bạn nhập được lưu trên máy này.</p>
 </section>
 
 <section class="panel" id="p-cost">
@@ -310,7 +310,7 @@ function how(a,b){const k=a.q+'>'+b.q;if(R[k])return R[k];const F=x=>({s:x,r:[GM
  if(d<0.05)return F([['Đi bộ','Cùng một chỗ']]);
  if(d<1.3)return F([['Đi bộ','Khoảng '+Math.max(2,Math.round(d*1.3/4.5*60))+' phút (ước tính theo khoảng cách)']]);
  return F([['Tàu/bus','Cách khoảng '+(d<10?d.toFixed(1).replace('.',','):Math.round(d))+' km đường chim bay, xem tuyến tàu trên bản đồ bên dưới']])}
-const steps=H=>`<ol class="sp">${H.s.map(([m,t])=>`<li><span class="md md-${{'Đi bộ':'w','Tàu':'t','Bus':'b','Bay':'f','Taxi':'x'}[m]||'u'}">${esc(m)}</span><span>${esc(t)}</span></li>`).join('')}</ol><div class="src">Nguồn: ${H.r.map(x=>SRC_[x]?`<a href="${SRC_[x][1]}" target="_blank" rel="noopener">${esc(SRC_[x][0])}</a>`:esc(x)).join(' · ')}</div>`;
+const steps=H=>`<ol class="sp">${H.s.map(([m,t])=>`<li><span class="md md-${{'Đi bộ':'w','Tàu':'t','Bus':'b','Bay':'f','Taxi':'x'}[m]||'u'}">${esc(m)}</span><span>${esc(t)}</span></li>`).join('')}</ol>`;
 const segMap=(a,b,t)=>`<iframe class="seg" loading="lazy" title="${esc(t)}" src="${dirEmbed(a,b)}"></iframe><a class="gm" href="${dirOpen(a,b)}" target="_blank" rel="noopener">Mở chặng này trong app Google Maps</a>`;
 const legHTML=(a,b,i)=>`<div class="how"><div class="hh">Điểm ${i} → điểm ${i+1}</div>${steps(how(a,b))}${segMap(a,b,'Chặng '+i)}</div>`;
 function startHTML(s){const h=HOTEL[D0[cur].k];if(!h||h===s.q)return '';const a={q:h};return `<div class="how"><div class="hh">Từ khách sạn đến điểm 1</div>${steps(START[s.q]||how(a,s))}${segMap(a,s,'Từ khách sạn')}</div>`}
