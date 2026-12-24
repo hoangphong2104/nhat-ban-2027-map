@@ -118,13 +118,12 @@ const D0=[
  {t:'18:30',n:'Nhận phòng Hotel Livemax Shinjuku-Kabukicho',q:'Hotel Livemax Shinjuku Kabukicho'},
  {t:'19:30',n:'Ăn tối ở Omoide Yokocho, dạo Shinjuku',q:'Omoide Yokocho Shinjuku',y:4000,o:'Hẻm quán nướng nhỏ cạnh ga Shinjuku'},
 ]},
-{k:'d2',c:'14/3 · CN',t:'Núi Phú Sĩ trong ngày',s:'Chùa Chureito, hồ Kawaguchi, Lawson',e:[
- {t:'07:00',n:'Xe bus cao tốc ở Busta Shinjuku',q:'Busta Shinjuku',y:8800,o:'Khứ hồi, khoảng 2 tiếng mỗi chiều',tip:'Mua vé express bus ở quầy hoặc đặt trước trên mạng. Xem dự báo thấy núi ở fuji-san.info 3 ngày trước.'},
- {t:'09:30',n:'Chùa Chureito',q:'Chureito Pagoda',y:1200,o:'Tàu Fujikyu từ Kawaguchiko đến ga Shimoyoshida',tip:'Khoảng 400 bậc thang. Đi buổi sáng nhìn núi rõ hơn.'},
- {t:'12:00',n:'Ăn trưa quanh ga Kawaguchiko',q:'Kawaguchiko Station',y:3500},
- {t:'13:30',n:'Hồ Kawaguchi, công viên Oishi',q:'Oishi Park Lake Kawaguchi',y:2000,o:'Bus vòng quanh hồ'},
- {t:'15:30',n:'Lawson nhìn núi Phú Sĩ',q:'Lawson Kawaguchiko Station Mae',y:1000,tip:'Đông người chụp ảnh, đứng trên vỉa hè và nhường đường xe.'},
- {t:'17:00',n:'Bus về Shinjuku, ăn tối',q:'Hotel Livemax Shinjuku Kabukicho',y:4000},
+{k:'d2',c:'14/3 · CN',t:'Núi Phú Sĩ trong ngày (tour ô tô)',s:'Chùa Chureito, hồ Kawaguchi, Lawson',e:[
+ {t:'07:30',n:'Xe tour đón ở Shinjuku',q:'Hotel Livemax Shinjuku Kabukicho',y:24000,o:'Tour ô tô đi núi Phú Sĩ trong ngày. Giá dự trù khoảng ¥12.000/người, sửa lại khi đã đặt tour',tip:'Xem dự báo thấy núi ở fuji-san.info 3 ngày trước để chọn ngày. Hỏi tour điểm đón chính xác và giờ về.'},
+ {t:'09:30',n:'Chùa Chureito',q:'Chureito Pagoda',o:'Khoảng 400 bậc thang lên chùa',tip:'Đi buổi sáng nhìn núi rõ hơn.'},
+ {t:'11:30',n:'Hồ Kawaguchi, công viên Oishi, ăn trưa',q:'Oishi Park Lake Kawaguchi',y:3500},
+ {t:'14:00',n:'Lawson nhìn núi Phú Sĩ',q:'Lawson Kawaguchiko Station Mae',y:1000,tip:'Đông người chụp ảnh, đứng trên vỉa hè và qua đường ở đèn tín hiệu.'},
+ {t:'18:30',n:'Xe tour về Shinjuku, ăn tối',q:'Hotel Livemax Shinjuku Kabukicho',y:4000},
 ]},
 {k:'d3',c:'15/3 · T2',t:'Asakusa – Harajuku – Shibuya',s:'Chùa cổ buổi sáng, phố trẻ buổi chiều',e:[
  {t:'08:00',n:'Chùa Senso-ji',q:'Senso-ji',y:1600,o:'Vé tàu điện ngầm 24 giờ cho 2 người',tip:'Đến trước 9 giờ để vắng người.'},
@@ -219,6 +218,10 @@ nankaiR:['Nankai: ga Rinku Town','https://www.nankai.co.jp/en_railway/traffic/st
 const GQ={'Hotel Livemax Shinjuku Kabukicho':'東京都新宿区歌舞伎町2丁目33-3','VIP Liner Kyoto Lounge':'京都府京都市南区西九条鳥居口町6'};
 const GM='Google Maps (bản đồ chặng ngay bên dưới)';
 const R={
+"Hotel Livemax Shinjuku Kabukicho>Chureito Pagoda":{car:1,s:[["Xe","Xe tour từ Shinjuku đi Fujiyoshida, khoảng 2 tiếng (cuối tuần dễ tắc đường)"]],r:[GM]},
+"Chureito Pagoda>Oishi Park Lake Kawaguchi":{car:1,s:[["Xe","Xe tour sang bờ Bắc hồ Kawaguchi, khoảng 20–30 phút"]],r:[GM]},
+"Oishi Park Lake Kawaguchi>Lawson Kawaguchiko Station Mae":{car:1,s:[["Xe","Xe tour về khu ga Kawaguchiko, khoảng 15–20 phút"]],r:[GM]},
+"Lawson Kawaguchiko Station Mae>Hotel Livemax Shinjuku Kabukicho":{car:1,s:[["Xe","Xe tour về Shinjuku, khoảng 2 tiếng, chiều tối dễ tắc đường"]],r:[GM]},
 "Noi Bai International Airport Terminal 2>Beijing Capital International Airport Terminal 3":{s:[["Bay","Air China CA742, 13:30 → 18:15 (giờ Bắc Kinh)"]],r:['Vé Air China của bạn']},
 "Haneda Airport Terminal 3>Haneda Airport Terminal 3 Station":{s:[["Đi bộ","Ga Keikyu và monorail nằm ngay trong nhà ga T3, đi theo biển chỉ đường đến tàu"]],r:['hnd3']},
 "Haneda Airport Terminal 3 Station>Hotel Livemax Shinjuku Kabukicho":{s:[["Tàu","Tàu Keikyu (chuyến Airport Rapid Limited Express) từ Haneda T3 đến Shinagawa"],["Tàu","Đổi JR Yamanote đến Shinjuku. Cả chặng khoảng 45–50 phút, ~¥600/người"],["Đi bộ","Từ ga Shinjuku lên khách sạn ở 2-33-3 Kabukicho, xem đường trên bản đồ"],["Bus","Cách khác: bus Limousine từ Haneda T3 thẳng đến Busta Shinjuku, khoảng 45–60 phút, ~¥1.400/người"]],r:['hnd1','hnd2','hndbus',GM]},
@@ -229,8 +232,6 @@ const R={
 "Busta Shinjuku>Chureito Pagoda":{s:[["Bus","Bus cao tốc ở tầng 4 Busta Shinjuku (nối thẳng cửa Nam ga Shinjuku) đến ga Kawaguchiko, khoảng 1 tiếng 45 phút, ¥2.200/người. Có thể chậm hơn nếu tắc đường"],["Tàu","Tàu Fujikyu từ Kawaguchiko đến ga Shimoyoshida, khoảng 10 phút, ¥310/người"],["Đi bộ","Khoảng 10 phút đến đền Arakura Sengen, rồi lên dốc khoảng 400 bậc thang đến chùa. Tổng cộng 20–30 phút"]],r:['kosoku','fujikyu','jg']},
 "Chureito Pagoda>Kawaguchiko Station":{s:[["Đi bộ","Xuống lại ga Shimoyoshida, khoảng 15–20 phút"],["Tàu","Tàu Fujikyu về ga Kawaguchiko, khoảng 10 phút, ¥310/người"]],r:['jg','fujikyu']},
 "Kawaguchiko Station>Oishi Park Lake Kawaguchi":{s:[["Bus","Bus Red Line ở bến số 1 trước ga Kawaguchiko, đi đến bến cuối số 20 (Kawaguchiko Natural Living Center), khoảng 30 phút. Trả bằng Suica hoặc tiền mặt"]],r:['red','mlit']},
-"Oishi Park Lake Kawaguchi>Lawson Kawaguchiko Station Mae":{s:[["Bus","Bus Red Line về ga Kawaguchiko, khoảng 30 phút"],["Đi bộ","Lawson cách ga khoảng 2–3 phút về phía Tây. Chỗ chụp ảnh ở bên kia đường, qua ở đèn tín hiệu"]],r:['red','lawson']},
-"Lawson Kawaguchiko Station Mae>Hotel Livemax Shinjuku Kabukicho":{s:[["Đi bộ","Về ga Kawaguchiko, khoảng 3 phút"],["Bus","Bus cao tốc về Busta Shinjuku, khoảng 1 tiếng 45 phút (chiều tối dễ tắc đường), ¥2.200/người"],["Đi bộ","Từ Busta về khách sạn, xem đường trên bản đồ"]],r:['lawson','kosoku',GM]},
 "Senso-ji>Nakamise Shopping Street":{s:[["Đi bộ","Phố Nakamise nằm ngay trước cổng chùa, đi bộ vài phút"]],r:[GM]},
 "Nakamise Shopping Street>Meiji Jingu":{s:[["Đi bộ","Đến ga Asakusa (tuyến Ginza), vài phút"],["Tàu","Tuyến Ginza (màu cam, G) từ Asakusa đến Omotesando, khoảng 30 phút, ~¥240/người"],["Tàu","Đổi tuyến Chiyoda (màu xanh lá, C), 1 ga đến Meiji-jingumae (gần ga Harajuku)"],["Đi bộ","Đền Meiji cách ga Harajuku khoảng 1 phút đến cổng torii, vào đến điện chính mất thêm 10 phút"]],r:['asakusa','r2r','metro','cheapo']},
 "Meiji Jingu>Takeshita Street":{s:[["Đi bộ","Ra cổng phía ga Harajuku, phố Takeshita ở cửa Takeshita của ga, khoảng 5 phút"]],r:['jg2','cheapo']},
@@ -304,8 +305,8 @@ let cur=0,editing=false;{const m=/^#ngay-(\d)$/.exec(location.hash);if(m)cur=+m[
 const stops=i=>S.ed[i]||D0[i].e.filter(x=>x.q).map(x=>({t:x.t,n:x.n,q:x.q,o:x.o,tip:x.tip,y:x.y,v:x.v}));
 const flights=i=>D0[i].e.filter(x=>x.f);
 const loc=s=>GQ[s.q]||s.q;
-const dirEmbed=(a,b)=>`https://maps.google.com/maps?saddr=${enc(loc(a))}&daddr=${enc(loc(b))}&dirflg=r&hl=vi&output=embed`;
-const dirOpen=(a,b)=>`https://www.google.com/maps/dir/?api=1&origin=${enc(loc(a))}&destination=${enc(loc(b))}&travelmode=transit`;
+const dirEmbed=(a,b,c)=>`https://maps.google.com/maps?saddr=${enc(loc(a))}&daddr=${enc(loc(b))}&dirflg=${c?'d':'r'}&hl=vi&output=embed`;
+const dirOpen=(a,b,c)=>`https://www.google.com/maps/dir/?api=1&origin=${enc(loc(a))}&destination=${enc(loc(b))}&travelmode=${c?'driving':'transit'}`;
 const nk=(i,s)=>D0[i].k+'|'+s.q+'|'+s.n;
 const kmOf=(a,b)=>{const A=LL[a.q],B=LL[b.q];if(!A||!B)return null;const r=Math.PI/180,x=Math.sin((B[0]-A[0])*r/2)**2+Math.cos(A[0]*r)*Math.cos(B[0]*r)*Math.sin((B[1]-A[1])*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
 function how(a,b){const k=a.q+'>'+b.q;if(R[k])return R[k];const F=x=>({s:x,r:[GM]});const d=kmOf(a,b);
@@ -313,9 +314,9 @@ function how(a,b){const k=a.q+'>'+b.q;if(R[k])return R[k];const F=x=>({s:x,r:[GM
  if(d<0.05)return F([['Đi bộ','Cùng một chỗ']]);
  if(d<1.3)return F([['Đi bộ','Khoảng '+Math.max(2,Math.round(d*1.3/4.5*60))+' phút (ước tính theo khoảng cách)']]);
  return F([['Tàu/bus','Cách khoảng '+(d<10?d.toFixed(1).replace('.',','):Math.round(d))+' km đường chim bay, xem tuyến tàu trên bản đồ bên dưới']])}
-const steps=H=>`<ol class="sp">${H.s.map(([m,t])=>`<li><span class="md md-${{'Đi bộ':'w','Tàu':'t','Bus':'b','Bay':'f','Taxi':'x'}[m]||'u'}">${esc(m)}</span><span>${esc(t)}</span></li>`).join('')}</ol>`;
-const segMap=(a,b,t)=>`<iframe class="seg" loading="lazy" title="${esc(t)}" src="${dirEmbed(a,b)}"></iframe><a class="gm" href="${dirOpen(a,b)}" target="_blank" rel="noopener">Mở chặng này trong app Google Maps</a>`;
-const legHTML=(a,b,i)=>`<div class="how"><div class="hh">Điểm ${i} → điểm ${i+1}</div>${steps(how(a,b))}${segMap(a,b,'Chặng '+i)}</div>`;
+const steps=H=>`<ol class="sp">${H.s.map(([m,t])=>`<li><span class="md md-${{'Đi bộ':'w','Tàu':'t','Bus':'b','Bay':'f','Taxi':'x','Xe':'b'}[m]||'u'}">${esc(m)}</span><span>${esc(t)}</span></li>`).join('')}</ol>`;
+const segMap=(a,b,t,c)=>`<iframe class="seg" loading="lazy" title="${esc(t)}" src="${dirEmbed(a,b,c)}"></iframe><a class="gm" href="${dirOpen(a,b,c)}" target="_blank" rel="noopener">Mở chặng này trong app Google Maps</a>`;
+const legHTML=(a,b,i)=>{const H=how(a,b);return `<div class="how"><div class="hh">Điểm ${i} → điểm ${i+1}</div>${steps(H)}${segMap(a,b,'Chặng '+i,H.car)}</div>`};
 function startHTML(s){const h=HOTEL[D0[cur].k];if(!h||h===s.q)return '';const a={q:h};return `<div class="how"><div class="hh">Từ khách sạn đến điểm 1</div>${steps(START[s.q]||how(a,s))}${segMap(a,s,'Từ khách sạn')}</div>`}
 const dayActual=i=>stops(i).reduce((t,s)=>t+num((S.nt[nk(i,s)]||{}).a),0)+(S.ex[i]||[]).reduce((t,x)=>t+num(x.a),0);
 const dayEst=i=>D0[i].e.reduce((t,x)=>t+est(x),0);
