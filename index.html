@@ -22,6 +22,7 @@ h2{font:700 20px Georgia,serif;margin:4px 0 2px}.dsub{color:var(--mu);font-size:
 .tm{font:600 12px ui-monospace,monospace;color:var(--am)}.nm{font-weight:600}.o{font-size:13px;color:var(--mu)}
 .cost{display:inline-block;margin-top:5px;font:600 12px system-ui;color:var(--am);background:var(--ams);padding:2px 8px;border-radius:6px}
 .tip{margin-top:6px;padding:7px 9px;background:var(--cos);color:var(--co);border-radius:8px;font-size:13px;line-height:1.45}
+.fl{display:flex;gap:10px;align-items:center;background:#ece8f6;border:1px solid #d9d2ee;border-radius:12px;padding:10px 12px;margin:0 0 10px}.fi{flex:none;width:26px;height:26px;border-radius:50%;background:#5b4a99;color:#fff;font-size:14px;line-height:26px;text-align:center}.fl .tm{color:#5b4a99}.fo{font-size:13.5px;font-weight:600}
 .tools{display:none;gap:6px;margin-top:8px}.editing .tools{display:flex}
 .tools button{border:1px solid var(--bd);background:var(--bg);border-radius:8px;min-width:40px;height:34px;font-size:14px;cursor:pointer;color:var(--ink);padding:0 10px}
 .nt{margin-top:8px}.nt summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--te);min-height:34px;display:flex;align-items:center;gap:6px}
@@ -77,10 +78,10 @@ nav.bot{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(255,25
 
 <section class="panel" id="p-book"><div style="padding-top:10px">
 <h3>Vé máy bay (Air China, đã thanh toán)</h3>
-<table class="t"><tr><td>Đi · T6 12/3</td><td>CA742 Nội Bài 13:30 → Bắc Kinh 18:15 (quá cảnh 17 tiếng 40 phút)</td></tr>
-<tr><td>T7 13/3</td><td>CA167 Bắc Kinh 11:55 → Tokyo Haneda 16:20</td></tr>
-<tr><td>Về · T7 20/3</td><td>CA858 Osaka Kansai 16:30 → Thượng Hải 18:20 (quá cảnh 19 tiếng 45 phút)</td></tr>
-<tr><td>CN 21/3</td><td>CA755 Thượng Hải 14:05 → Nội Bài 16:55</td></tr></table>
+<table class="t"><tr><td>Đi · T6 12/3</td><td>CA742 Nội Bài T2 13:30 → Bắc Kinh T3 18:15 (quá cảnh 17 tiếng 40 phút)<br><span class="note">Có mặt sân bay Nội Bài lúc 10:30</span></td></tr>
+<tr><td>T7 13/3</td><td>CA167 Bắc Kinh T3 11:55 → Tokyo Haneda T3 16:20<br><span class="note">Có mặt lại sân bay Bắc Kinh lúc 09:30</span></td></tr>
+<tr><td>Về · T7 20/3</td><td>CA858 Kansai T1 16:30 → Thượng Hải Phố Đông 18:20 (quá cảnh 19 tiếng 45 phút)<br><span class="note">Ra sân bay Kansai lúc 13:30, có mặt quầy trước 14:00</span></td></tr>
+<tr><td>CN 21/3</td><td>CA755 Thượng Hải Phố Đông 14:05 → Nội Bài T2 16:55<br><span class="note">Có mặt lại sân bay Phố Đông lúc 11:30</span></td></tr></table>
 <p class="note">Mỗi người: xách tay 5 kg, ký gửi 2 kiện 23 kg. Không hoàn vé, đổi lịch từ 1.397.000đ/người.</p>
 <h3>Chỗ ở từng đêm</h3>
 <table class="t"><tr><td>12/3</td><td>Quá cảnh Bắc Kinh (sân bay Capital T3)</td></tr>
@@ -105,12 +106,13 @@ nav.bot{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(255,25
 {
 const D0=[
 {k:'d0',c:'12/3 · T6',t:'Hà Nội → Bắc Kinh',s:'Bay trưa, tối quá cảnh qua đêm ở Bắc Kinh',e:[
- {t:'10:30',n:'Có mặt sân bay Nội Bài, nhà ga T2',q:'Noi Bai International Airport Terminal 2',v:250000,o:'Grab ra sân bay',tip:'Mang ổ chuyển đổi điện (Nhật dùng phích dẹt 2 chân, 100V).'},
- {t:'13:30',n:'Bay Air China HAN → PEK',f:1,o:'CA742 · đến Bắc Kinh 18:15'},
- {t:'18:15',n:'Quá cảnh sân bay Bắc Kinh (Capital), nhà ga T3',q:'Beijing Capital International Airport Terminal 3',v:700000,o:'Ăn tối, chờ khoảng 17 tiếng 40 phút',tip:'Hỏi Air China về khách sạn quá cảnh và việc được ra khỏi sân bay khi quá cảnh ở Bắc Kinh. Cài Alipay hoặc WeChat Pay trước để trả tiền.'},
+ {t:'10:30',n:'Có mặt sân bay Nội Bài, nhà ga T2',q:'Noi Bai International Airport Terminal 2',v:250000,o:'Trước giờ bay 3 tiếng, làm thủ tục ở quầy Air China. Grab ra sân bay',tip:'Mang ổ chuyển đổi điện (Nhật dùng phích dẹt 2 chân, 100V).'},
+ {t:'13:30',n:'CA742',f:1,o:'Hà Nội, Nội Bài T2 · 13:30 → Bắc Kinh, Capital T3 · 18:15'},
+ {t:'18:15',n:'Đến sân bay Bắc Kinh (Capital), nhà ga T3, quá cảnh qua đêm',q:'Beijing Capital International Airport Terminal 3',v:700000,o:'Chờ khoảng 17 tiếng 40 phút',tip:'Hỏi Air China về khách sạn quá cảnh và việc được ra khỏi sân bay khi quá cảnh ở Bắc Kinh. Cài Alipay hoặc WeChat Pay trước để trả tiền.'},
 ]},
 {k:'d1',c:'13/3 · T7',t:'Bắc Kinh → Tokyo',s:'Chiều tới Haneda, tối dạo Shinjuku',e:[
- {t:'11:55',n:'Bay Air China PEK → HND',f:1,o:'CA167 · đến Haneda 16:20'},
+ {t:'09:30',n:'Có mặt lại sân bay Bắc Kinh T3, làm thủ tục chuyến CA167',q:'Beijing Capital International Airport Terminal 3',o:'Trước giờ bay khoảng 2,5 tiếng. Nếu ra ngoài ngủ khách sạn thì rời khách sạn trước 08:30'},
+ {t:'11:55',n:'CA167',f:1,o:'Bắc Kinh, Capital T3 · 11:55 → Tokyo, Haneda T3 · 16:20'},
  {t:'16:20',n:'Đến sân bay Haneda, nhà ga T3 (quốc tế)',q:'Haneda Airport Terminal 3',o:'Nhập cảnh, lấy hành lý',tip:'Khai Visit Japan Web trước để quét mã QR khi nhập cảnh. Cài Suica qua Apple Pay, nạp bằng thẻ để đi tàu.'},
  {t:'17:15',n:'Tàu Keikyu và JR Yamanote về Shinjuku',q:'Haneda Airport Terminal 3 Station',y:1200,o:'Đổi tàu ở Shinagawa, khoảng 45–50 phút, ~¥600/người',tip:'Mệt hoặc nhiều vali thì đi bus Limousine thẳng đến Busta Shinjuku, khoảng 45–60 phút, ~¥1.400/người.'},
  {t:'18:30',n:'Nhận phòng Hotel Livemax Shinjuku-Kabukicho',q:'Hotel Livemax Shinjuku Kabukicho'},
@@ -161,12 +163,13 @@ const D0=[
 {k:'d8',c:'20/3 · T7',t:'Rinku Outlet → rời Nhật',s:'Mua sắm cạnh sân bay, chiều bay',e:[
  {t:'08:30',n:'Trả phòng, tàu Nankai đi Rinku Town',q:'Rinku Town Station',y:2400},
  {t:'09:30',n:'Rinku Premium Outlets',q:'Rinku Premium Outlets',y:2500,o:'Ăn trưa ở đây. Tiền mua sắm tính riêng.',tip:'Hoá đơn từ ¥5.500 trở lên mới được miễn thuế, mang hộ chiếu. Đồ miễn thuế để trong vali xách tay, đừng ký gửi vội.'},
- {t:'13:30',n:'Ra sân bay Kansai, nhà ga T1',q:'Kansai International Airport Terminal 1',y:800},
- {t:'16:30',n:'Bay Air China KIX → PVG',f:1,o:'CA858 · đến Thượng Hải 18:20, quá cảnh khoảng 19 tiếng 45 phút'},
+ {t:'13:30',n:'Ra sân bay Kansai, nhà ga T1',q:'Kansai International Airport Terminal 1',y:800,o:'Có mặt quầy Air China trước 14:00 (2,5 tiếng trước giờ bay)'},
+ {t:'16:30',n:'CA858',f:1,o:'Osaka, Kansai T1 · 16:30 → Thượng Hải, Phố Đông · 18:20'},
+ {t:'18:20',n:'Đến sân bay Phố Đông, quá cảnh qua đêm',q:'Shanghai Pudong International Airport',v:700000,o:'Chờ khoảng 19 tiếng 45 phút',tip:'Hỏi Air China về khách sạn quá cảnh và việc được ra khỏi sân bay ở Thượng Hải.'},
 ]},
-{k:'d9',c:'21/3 · CN',t:'Thượng Hải → Hà Nội',s:'Quá cảnh qua đêm, chiều về tới nhà',e:[
- {t:'18:20',n:'Quá cảnh sân bay Phố Đông',q:'Shanghai Pudong International Airport',v:700000,o:'Ăn uống trong lúc chờ'},
- {t:'14:05',n:'Bay Air China PVG → HAN',f:1,o:'CA755 · đến Nội Bài 16:55'},
+{k:'d9',c:'21/3 · CN',t:'Thượng Hải → Hà Nội',s:'Sáng làm thủ tục, chiều về tới nhà',e:[
+ {t:'11:30',n:'Có mặt lại sân bay Phố Đông, làm thủ tục chuyến CA755',q:'Shanghai Pudong International Airport',o:'Trước giờ bay khoảng 2,5 tiếng. Nếu ra ngoài ngủ khách sạn thì rời khách sạn trước 10:30'},
+ {t:'14:05',n:'CA755',f:1,o:'Thượng Hải, Phố Đông · 14:05 → Hà Nội, Nội Bài T2 · 16:55'},
  {t:'16:55',n:'Về tới Nội Bài',q:'Noi Bai International Airport Terminal 2',v:250000,o:'Grab về nhà'},
 ]},
 ];
@@ -316,17 +319,26 @@ const legHTML=(a,b,i)=>`<div class="how"><div class="hh">Điểm ${i} → điể
 function startHTML(s){const h=HOTEL[D0[cur].k];if(!h||h===s.q)return '';const a={q:h};return `<div class="how"><div class="hh">Từ khách sạn đến điểm 1</div>${steps(START[s.q]||how(a,s))}${segMap(a,s,'Từ khách sạn')}</div>`}
 const dayActual=i=>stops(i).reduce((t,s)=>t+num((S.nt[nk(i,s)]||{}).a),0)+(S.ex[i]||[]).reduce((t,x)=>t+num(x.a),0);
 const dayEst=i=>D0[i].e.reduce((t,x)=>t+est(x),0);
+
+const flightCard=f=>`<div class="fl"><span class="fi">✈</span><div><div class="tm">${esc(f.t)} · Air China ${esc(f.n)}</div><div class="fo">${esc(f.o||'')}</div></div></div>`;
+function stopCard(s,i){const N=S.nt[nk(cur,s)]||{};const c=est(s);return `<div class="st"><div class="row"><span class="num">${i+1}</span><div style="flex:1"><div class="tm">${esc(s.t||'')}</div><div class="nm">${esc(s.n)}</div>${s.o?`<div class="o">${esc(s.o)}</div>`:''}
+ ${c?`<span class="cost">Dự trù: ${s.y?'¥'+s.y.toLocaleString('vi-VN')+' ≈ ':''}${vn(c)}</span>`:''}${TIP[s.q]?`<div class="tip"><b>Mẹo</b> ${esc(TIP[s.q])}</div>`:''}
+
+ <div class="tools"><button data-a="up" data-k="${i}" aria-label="Lên">↑</button><button data-a="dn" data-k="${i}" aria-label="Xuống">↓</button><button data-a="rm" data-k="${i}">Xoá</button></div></div></div></div>`}
+function timeline(S_){const edited=!!S.ed[cur];let h='',i=0,prev=null,gap=false;
+ const ev=edited?S_.map(x=>({...x})):D0[cur].e.map(x=>x.f?x:{t:x.t,n:x.n,q:x.q,o:x.o,tip:x.tip,y:x.y,v:x.v});
+ if(edited)h+=flights(cur).map(flightCard).join('');
+ for(const x of ev){if(x.f&&!edited){h+=flightCard(x);gap=true;continue}if(!x.q)continue;
+  if(prev){if(!gap&&prev.q!==x.q)h+=legHTML(prev,x,i)}else h+=startHTML(x);
+  h+=stopCard(x,i);prev=x;gap=false;i++}
+ return h}
 function chips(){$('chips').innerHTML=D0.map((d,i)=>`<button class="chip${i===cur?' on':''}" data-i="${i}"><small>${esc(d.c)}</small>Ngày ${i}</button>`).join('')}
 function render(){
  const d=D0[cur],S_=stops(cur),fl=flights(cur);
  $('day').className=editing?'editing':'';
  $('day').innerHTML=`<div class="dh"><div><h2>${esc(d.t)}</h2><div class="dsub">${esc(d.s)}</div></div><button class="edit${editing?' on':''}" id="ed">${editing?'Xong':'Sửa lịch'}</button></div>
- <div class="sum"><span class="pill">Dự trù ${vn(dayEst(cur))}</span><span class="pill g">Đã chi ${vn(dayActual(cur))}</span>${fl.map(f=>`<span class="pill" style="background:#e6e1f3;color:#5b4a99">${esc(f.t)} · ${esc(f.n)} · ${esc(f.o||'')}</span>`).join('')}</div>
- ${S_.map((s,i)=>{const N=S.nt[nk(cur,s)]||{};const c=est(s);return `${i?legHTML(S_[i-1],s,i):startHTML(s)}
- <div class="st"><div class="row"><span class="num">${i+1}</span><div style="flex:1"><div class="tm">${esc(s.t||'')}</div><div class="nm">${esc(s.n)}</div>${s.o?`<div class="o">${esc(s.o)}</div>`:''}
- ${c?`<span class="cost">Dự trù: ${s.y?'¥'+s.y.toLocaleString('vi-VN')+' ≈ ':''}${vn(c)}</span>`:''}${TIP[s.q]?`<div class="tip"><b>Mẹo</b> ${esc(TIP[s.q])}</div>`:''}
-
- <div class="tools"><button data-a="up" data-k="${i}" aria-label="Lên">↑</button><button data-a="dn" data-k="${i}" aria-label="Xuống">↓</button><button data-a="rm" data-k="${i}">Xoá</button></div></div></div></div>`}).join('')}
+ <div class="sum"><span class="pill">Dự trù ${vn(dayEst(cur))}</span><span class="pill g">Đã chi ${vn(dayActual(cur))}</span></div>
+ ${timeline(S_)}
  <form class="add" id="add"><b>Thêm điểm vào ngày này</b><input id="an" placeholder="Tên điểm, ví dụ: Tokyo Tower" required><input id="at" placeholder="Giờ, ví dụ 15:00"><button class="btn">Thêm vào cuối ngày</button><button type="button" class="btn ghost" id="reset">Khôi phục lịch gốc của ngày này</button></form>`;
 }
 function cost(){
