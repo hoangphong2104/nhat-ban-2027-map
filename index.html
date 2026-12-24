@@ -282,7 +282,7 @@ const TIPS=[
 const FIX=[
  {id:'fl',n:'Vé máy bay Air China, 2 người',v:18834398,paid:18804677,pd:'24/12'},
  {id:'visa',n:'Phí visa (Hanoitourist)',v:5800000,paid:5800000,pd:'24/12'},
- {id:'h1',n:'Khách sạn Tokyo, 3 đêm',v:5789383},
+ {id:'h1',n:'Khách sạn Livemax Shinjuku-Kabukicho, 3 đêm (Agoda, đã gồm thuế, phí)',v:5789383,paid:5789383,pd:'Agoda'},
  {id:'h2',n:'Khách sạn Kyoto, 1 đêm (giá khởi điểm)',v:1885220},
  {id:'h3',n:'Khách sạn Osaka, 2 đêm (81,24 USD)',v:2112000},
  {id:'vip',n:'Xe đêm VIP Liner, 2 người',y:16000},
@@ -344,7 +344,7 @@ function render(){
 }
 function cost(){
  $('rate').value=S.rate;
- const fx=FIX.map(x=>{const a=x.paid!=null?x.paid:num(S.fx[x.id]);return `<div class="br${x.paid!=null?' paid':''}"><span>${esc(x.n)}<br><span class="e">Dự trù ${vn(est(x))}${x.paid!=null?' · đã trả '+x.pd:''}</span></span>${x.paid!=null?`<span class="a">${vn(x.paid)}</span>`:`<input class="a" style="width:100px;font:16px system-ui;padding:6px 8px;border:1px solid var(--bd);border-radius:8px;text-align:right" inputmode="numeric" placeholder="đã chi" data-fx="${x.id}" value="${esc(S.fx[x.id]||'')}">`}</div>`}).join('');
+ const fx=FIX.map(x=>{const a=x.paid!=null?x.paid:num(S.fx[x.id]);return `<div class="br${x.paid!=null?' paid':''}"><span>${esc(x.n)}<br><span class="e">Dự trù ${vn(est(x))}${x.paid!=null?' · đã trả ('+x.pd+')':''}</span></span>${x.paid!=null?`<span class="a">${vn(x.paid)}</span>`:`<input class="a" style="width:100px;font:16px system-ui;padding:6px 8px;border:1px solid var(--bd);border-radius:8px;text-align:right" inputmode="numeric" placeholder="đã chi" data-fx="${x.id}" value="${esc(S.fx[x.id]||'')}">`}</div>`}).join('');
  const days=D0.map((d,i)=>{const items=stops(i).map(s=>({s,N:S.nt[nk(i,s)]||{}})).filter(o=>num(o.N.a)||o.N.t);const ex=S.ex[i]||[];
   return `<div class="card"><h3>Ngày ${i} · ${esc(d.c.split(' ·')[0])} · ${esc(d.t)}<span>Đã chi ${vn(dayActual(i))} · dự trù ${vn(dayEst(i))}</span></h3>
   ${items.map(o=>`<div class="br"><span>${esc(o.s.n)}${o.N.t?`<br><span class="e">${esc(o.N.t)}</span>`:''}</span><span class="a">${num(o.N.a)?vn(num(o.N.a)):''}</span></div>`).join('')}
