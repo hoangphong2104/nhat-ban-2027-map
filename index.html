@@ -25,7 +25,8 @@ h2{font:700 20px Georgia,serif;margin:4px 0 2px}.dsub{color:var(--mu);font-size:
 .fl{display:flex;gap:10px;align-items:center;background:#ece8f6;border:1px solid #d9d2ee;border-radius:12px;padding:10px 12px;margin:0 0 10px}.fi{flex:none;width:26px;height:26px;border-radius:50%;background:#5b4a99;color:#fff;font-size:14px;line-height:26px;text-align:center}.fl .tm{color:#5b4a99}.fo{font-size:13.5px;font-weight:600}
 .cn{margin-top:8px;padding:8px 10px;background:var(--tes);border-radius:8px;font-size:13.5px}
 .cp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:center;padding:6px 0;border-top:1px solid rgba(46,43,37,.12)}.cn>div:first-child{padding-bottom:6px}
-.cp span{font-size:12px;color:#5d5648}.cp b{grid-column:1;font-size:16px;line-height:1.35}.cp button{grid-column:2;grid-row:1/3;min-height:44px;min-width:64px;border:0;border-radius:8px;background:#3f6963;color:#fff;font:600 13px system-ui;cursor:pointer}
+.cp span{font-size:12px;color:#5d5648}.cp b{grid-column:1;font-size:16px;line-height:1.35}.cp button{grid-column:2;grid-row:1/4;min-height:44px;min-width:64px;border:0;border-radius:8px;background:#3f6963;color:#fff;font:600 13px system-ui;cursor:pointer}
+.cp i{grid-column:1;font-style:normal;font-size:13.5px;line-height:1.4}
 .cn .gm{color:#3f6963;padding:8px 0}
 .tools{display:none;gap:6px;margin-top:8px}.editing .tools{display:flex}
 .tools button{border:1px solid var(--bd);background:var(--bg);border-radius:8px;min-width:40px;height:34px;font-size:14px;cursor:pointer;color:var(--ink);padding:0 10px}
@@ -119,7 +120,7 @@ const D0=[
  {t:'05:20',n:'Trả phòng, gửi vali, lên xe vào trung tâm',q:'Kaisheng Xingfeng International Hotel Beijing',o:'Dậy 04:50. Mang hộ chiếu, áo ấm, sạc dự phòng, đồ ăn nhẹ'},
  {t:'06:00',n:'Thiên An Môn, ngắm từ ngoài',q:'Tiananmen Beijing',o:'Xuống xe ở đầu nam phố Nam Trì Tử, đi bộ trên vỉa hè về hướng tây khoảng 10 phút',tip:'Có chốt an ninh kiểm tra hộ chiếu. Mặt trời mọc và thượng cờ khoảng 06:30. Muốn vào quảng trường phải đặt trước 1–7 ngày bằng hộ chiếu.'},
  {t:'06:45',n:'Phố Tiền Môn, chụp cổng thành',q:'Qianmen Street Beijing',o:'Khoảng 25 phút. Cửa hàng chưa mở giờ này'},
- {t:'07:20',n:'Công viên Thiên Đàn, cổng Đông',q:'Temple of Heaven East Gate Beijing',o:'Mua vé cổng 大门票, ngắm điện Kỳ Niên (祈年殿) từ ngoài tường',tip:'08:10 lên xe về. Muộn nhất 08:30 phải ngồi trên xe, dù đang ở đâu. Bên trong điện 08:00 mới mở.'},
+ {t:'07:20',n:'Công viên Thiên Đàn, cổng Đông',q:'Temple of Heaven East Gate Beijing',o:'Mua 大门票 (vé cổng), ngắm 祈年殿 (điện Kỳ Niên, tòa tròn mái xanh) từ ngoài tường',tip:'08:10 lên xe về. Muộn nhất 08:30 phải ngồi trên xe, dù đang ở đâu. Bên trong điện 08:00 mới mở.'},
  {t:'08:55',n:'Về khách sạn lấy vali',q:'Kaisheng Xingfeng International Hotel Beijing',o:'Đi tiếp ra sân bay lúc 09:05'},
  {t:'09:30',n:'Có mặt lại sân bay Bắc Kinh T3, làm thủ tục chuyến CA167',q:'Beijing Capital International Airport Terminal 3',o:'Trước giờ bay khoảng 2,5 tiếng. Muộn nhất 10:00 phải có mặt'},
  {t:'11:55',n:'CA167',f:1,o:'Bắc Kinh, Capital T3 · 11:55 → Tokyo, Haneda T3 · 16:20'},
@@ -229,11 +230,11 @@ const GQ={'Hotel Livemax Shinjuku Kabukicho':'東京都新宿区歌舞伎町2丁
 const GM='Google Maps (bản đồ chặng ngay bên dưới)';
 // Điểm ở Trung Quốc: z chữ Hán, m nghĩa, b tên tra Baidu Maps, d điểm đặt xe DiDi, e ghi chú
 const CN={
-"Beijing Capital International Airport Terminal 3":{z:'首都机场T3航站楼',m:'sân bay Thủ Đô, nhà ga T3',b:'北京首都国际机场T3航站楼',d:'北京首都国际机场T3航站楼',e:'Lúc đi, chọn 国际出发 (ga đi quốc tế) nếu app hỏi.'},
-"Kaisheng Xingfeng International Hotel Beijing":{z:'北京凯盛兴丰国际酒店',m:'khách sạn quá cảnh',b:'北京凯盛兴丰国际酒店(首都机场新国展店)',d:'北京凯盛兴丰国际酒店',e:'Địa chỉ: 北京市顺义区天竺镇天柱东路2号'},
-"Tiananmen Beijing":{z:'天安门',m:'Thiên An Môn',b:'天安门',d:'南池子大街',e:'Xe không dừng được trước cổng thành. Kéo ghim DiDi xuống đầu nam phố Nam Trì Tử, chỗ gặp 东长安街 (đường Đông Trường An).'},
-"Qianmen Street Beijing":{z:'前门大街',m:'phố Tiền Môn',b:'前门大街',d:'前门大街',e:'Phố đi bộ, xe chỉ dừng ở rìa phố.'},
-"Temple of Heaven East Gate Beijing":{z:'天坛公园东门',m:'công viên Thiên Đàn, cổng Đông',b:'天坛公园-东门',d:'天坛公园东门'},
+"Beijing Capital International Airport Terminal 3":{z:'首都机场T3航站楼',m:'sân bay Thủ Đô, nhà ga T3',b:'北京首都国际机场T3航站楼',d:'北京首都国际机场T3航站楼',bv:'Sân bay quốc tế Thủ Đô Bắc Kinh, nhà ga T3',dv:'Sân bay quốc tế Thủ Đô Bắc Kinh, nhà ga T3',e:'Lúc đi, chọn 国际出发 (ga đi quốc tế) nếu app hỏi.'},
+"Kaisheng Xingfeng International Hotel Beijing":{z:'北京凯盛兴丰国际酒店',m:'khách sạn quá cảnh',b:'北京凯盛兴丰国际酒店(首都机场新国展店)',d:'北京凯盛兴丰国际酒店',bv:'Khách sạn Quốc tế Khải Thịnh Hưng Phong Bắc Kinh (chi nhánh sân bay Thủ Đô, khu triển lãm mới)',dv:'Khách sạn Quốc tế Khải Thịnh Hưng Phong Bắc Kinh',e:'Địa chỉ: 北京市顺义区天竺镇天柱东路2号 (số 2 đường Thiên Trụ Đông, trấn Thiên Trúc, quận Thuận Nghĩa, Bắc Kinh)'},
+"Tiananmen Beijing":{z:'天安门',m:'Thiên An Môn',b:'天安门',d:'南池子大街',bv:'Thiên An Môn',dv:'Phố Nam Trì Tử (ngay phía đông Thiên An Môn)',e:'Xe không dừng được trước cổng thành. Kéo ghim DiDi xuống đầu nam phố Nam Trì Tử, chỗ gặp 东长安街 (đường Đông Trường An).'},
+"Qianmen Street Beijing":{z:'前门大街',m:'phố Tiền Môn',b:'前门大街',d:'前门大街',bv:'Phố Tiền Môn',dv:'Phố Tiền Môn',e:'Phố đi bộ, xe chỉ dừng ở rìa phố.'},
+"Temple of Heaven East Gate Beijing":{z:'天坛公园东门',m:'công viên Thiên Đàn, cổng Đông',b:'天坛公园-东门',d:'天坛公园东门',bv:'Công viên Thiên Đàn, cổng Đông',dv:'Công viên Thiên Đàn, cổng Đông'},
 };
 const R={
 "Beijing Capital International Airport Terminal 3>Kaisheng Xingfeng International Hotel Beijing":{s:[["Taxi","Gọi DiDi hoặc taxi, khoảng 15–20 phút. Khách sạn có xe đón sân bay, gọi trước để hỏi giờ"]]},
@@ -302,7 +303,7 @@ const TIPS=[
  ['Đồ mang','Cầm sẵn ổ chuyển đổi điện.'],
  ['Quá cảnh','Chiều đi quá cảnh Bắc Kinh, chiều về quá cảnh Thượng Hải, đều qua đêm: hỏi Air China về khách sạn quá cảnh. Cài Alipay hoặc WeChat Pay.'],
  ['Trung Quốc','Google Maps và Google không dùng được bình thường. Tra đường bằng Baidu Maps: bấm Chép ở từng điểm rồi dán vào ô tìm kiếm.'],
- ['Trung Quốc','Gọi xe: mở Alipay, tìm 滴滴出行 (DiDi), dán tên vào ô điểm đến, chọn dòng có 北京 (Bắc Kinh), so biển số trước khi lên xe. Không cần số điện thoại Trung Quốc.'],
+ ['Trung Quốc','Gọi xe: mở Alipay, tìm 滴滴出行 (DiDi, app gọi xe), dán tên vào ô điểm đến, chọn dòng có 北京 (Bắc Kinh), so biển số trước khi lên xe. Không cần số điện thoại Trung Quốc.'],
  ['Visa','Visa 1 lần có hạn 3 tháng từ ngày cấp. Chỉ thanh toán vé không hoàn sau khi có visa.'],
 ];
 const FIX=[
@@ -342,8 +343,8 @@ function how(a,b){const k=a.q+'>'+b.q;if(R[k])return R[k];const F=x=>({s:x,r:[GM
  return F([['Tàu/bus','Cách khoảng '+(d<10?d.toFixed(1).replace('.',','):Math.round(d))+' km đường chim bay, xem tuyến tàu trên bản đồ bên dưới']])}
 const steps=H=>`<ol class="sp">${H.s.map(([m,t])=>`<li><span class="md md-${{'Đi bộ':'w','Tàu':'t','Bus':'b','Bay':'f','Taxi':'x','Xe':'b'}[m]||'u'}">${esc(m)}</span><span>${esc(t)}</span></li>`).join('')}</ol>`;
 const segMap=(a,b,t,c)=>`<iframe class="seg" loading="lazy" title="${esc(t)}" src="${dirEmbed(a,b,c)}"></iframe><a class="gm" href="${dirOpen(a,b,c)}" target="_blank" rel="noopener">Mở chặng này trong app Google Maps</a>`;
-const cp=(l,t)=>`<div class="cp"><span>${l}</span><b lang="zh">${esc(t)}</b><button data-c="${esc(t)}" aria-label="Chép ${esc(t)} cho ${l}">Chép</button></div>`;
-const cnBox=q=>{const c=CN[q];return c?`<div class="cn"><div><b lang="zh">${esc(c.z)}</b> = ${esc(c.m)}</div>${cp('Tra Baidu Maps',c.b)}${cp('Điểm đặt xe DiDi (trong Alipay)',c.d)}${c.e?`<div class="o">${esc(c.e)}</div>`:''}<a class="gm" href="baidumap://map/place/search?query=${enc(c.b)}&region=${enc('北京')}&src=ios.nhatban.map">Mở trong app Baidu Maps</a></div>`:''};
+const cp=(l,t,v)=>`<div class="cp"><span>${l}</span><b lang="zh">${esc(t)}</b><i>${esc(v)}</i><button data-c="${esc(t)}" aria-label="Chép ${esc(t)} cho ${l}">Chép</button></div>`;
+const cnBox=q=>{const c=CN[q];return c?`<div class="cn"><div><b lang="zh">${esc(c.z)}</b> = ${esc(c.m)}</div>${cp('Tra Baidu Maps',c.b,c.bv)}${cp('Điểm đặt xe DiDi (trong Alipay)',c.d,c.dv)}${c.e?`<div class="o">${esc(c.e)}</div>`:''}<a class="gm" href="baidumap://map/place/search?query=${enc(c.b)}&region=${enc('北京')}&src=ios.nhatban.map">Mở trong app Baidu Maps</a></div>`:''};
 const legHTML=(a,b,i)=>{if(CN[a.q]&&CN[b.q])return `<div class="how"><div class="hh">Điểm ${i} → điểm ${i+1}</div>${steps(R[a.q+'>'+b.q]||{s:[['Taxi','Gọi DiDi, xem thời gian trên Baidu Maps']]})}</div>`;const H=how(a,b);return `<div class="how"><div class="hh">Điểm ${i} → điểm ${i+1}</div>${steps(H)}${segMap(a,b,'Chặng '+i,H.car)}</div>`};
 function startHTML(s){const h=HOTEL[D0[cur].k];if(!h||h===s.q)return '';const a={q:h};return `<div class="how"><div class="hh">Từ khách sạn đến điểm 1</div>${steps(START[s.q]||how(a,s))}${segMap(a,s,'Từ khách sạn')}</div>`}
 const dayActual=i=>stops(i).reduce((t,s)=>t+num((S.nt[nk(i,s)]||{}).a),0)+(S.ex[i]||[]).reduce((t,x)=>t+num(x.a),0);
@@ -401,7 +402,7 @@ $('cost').addEventListener('click',e=>{const b=e.target.closest('[data-dx]');if(
 $('rate').addEventListener('input',e=>{const r=parseFloat(e.target.value.replace(',','.'));if(!(r>50&&r<500))return;S.rate=r;save();tot()});
 document.querySelectorAll('.nb').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nb').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.p));if(b.dataset.p==='cost')cost();if(b.dataset.p==='plan')render();scrollTo(0,0)}));
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-c]');if(!b)return;
- try{await navigator.clipboard.writeText(b.dataset.c);b.textContent='Đã chép'}catch(x){getSelection().selectAllChildren(b.previousElementSibling);b.textContent='Bấm Copy'}
+ try{await navigator.clipboard.writeText(b.dataset.c);b.textContent='Đã chép'}catch(x){getSelection().selectAllChildren(b.parentElement.querySelector('b'));b.textContent='Bấm Copy'}
  setTimeout(()=>b.textContent='Chép',1800)});
 chips();render();
 }
