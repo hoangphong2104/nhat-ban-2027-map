@@ -65,14 +65,14 @@ nav.bot{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(255,25
 <section class="panel on" id="p-plan">
 <div class="chips" id="chips"></div>
 <div id="day"></div>
-<p class="note">Trước mỗi chặng nên mở trong app Google Maps để xem giờ tàu thật. Ghi chép và số tiền bạn nhập được lưu trên máy này.</p>
+<p class="note">Trước mỗi chặng nên mở trong app Google Maps để xem giờ tàu thật.</p>
 </section>
 
 <section class="panel" id="p-cost">
 <div class="stats"><div class="stat e"><div class="l">Dự trù</div><div class="v" id="sE">0đ</div></div><div class="stat a"><div class="l">Đã chi</div><div class="v" id="sA">0đ</div></div></div>
 <label class="rate">Tỷ giá 1 ¥ = <input id="rate" inputmode="decimal"> đ</label>
 <div id="cost"></div>
-<p class="note">Tiền đã chi từng điểm lấy từ mục "Ghi chép & chi tiêu" ở tab Lịch trình. Dự trù chưa gồm mua sắm.</p>
+<p class="note">Ghi chép ăn uống, mua sắm và số tiền đã chi ở từng ngày bên trên. Dự trù chưa gồm mua sắm.</p>
 </section>
 
 <section class="panel" id="p-book"><div style="padding-top:10px">
@@ -325,9 +325,7 @@ function render(){
  ${S_.map((s,i)=>{const N=S.nt[nk(cur,s)]||{};const c=est(s);return `${i?legHTML(S_[i-1],s,i):startHTML(s)}
  <div class="st"><div class="row"><span class="num">${i+1}</span><div style="flex:1"><div class="tm">${esc(s.t||'')}</div><div class="nm">${esc(s.n)}</div>${s.o?`<div class="o">${esc(s.o)}</div>`:''}
  ${c?`<span class="cost">Dự trù: ${s.y?'¥'+s.y.toLocaleString('vi-VN')+' ≈ ':''}${vn(c)}</span>`:''}${TIP[s.q]?`<div class="tip"><b>Mẹo</b> ${esc(TIP[s.q])}</div>`:''}
- <details class="nt"${N.t||N.a?' open':''}><summary>Ghi chép & chi tiêu${num(N.a)?` · <b>đã chi ${vn(num(N.a))}</b>`:''}</summary>
- <label>Ăn gì, mua gì, ghi chú</label><textarea data-nt="${esc(nk(cur,s))}" data-f="t" placeholder="Ví dụ: ramen Ichiran, ngon, xếp hàng 20 phút">${esc(N.t||'')}</textarea>
- <label>Số tiền đã chi (đồng)</label><input inputmode="numeric" data-nt="${esc(nk(cur,s))}" data-f="a" value="${esc(N.a||'')}" placeholder="0"></details>
+
  <div class="tools"><button data-a="up" data-k="${i}" aria-label="Lên">↑</button><button data-a="dn" data-k="${i}" aria-label="Xuống">↓</button><button data-a="rm" data-k="${i}">Xoá</button></div></div></div></div>`}).join('')}
  <form class="add" id="add"><b>Thêm điểm vào ngày này</b><input id="an" placeholder="Tên điểm, ví dụ: Tokyo Tower" required><input id="at" placeholder="Giờ, ví dụ 15:00"><button class="btn">Thêm vào cuối ngày</button><button type="button" class="btn ghost" id="reset">Khôi phục lịch gốc của ngày này</button></form>`;
 }
@@ -338,7 +336,7 @@ function cost(){
   return `<div class="card"><h3>Ngày ${i} · ${esc(d.c.split(' ·')[0])} · ${esc(d.t)}<span>Đã chi ${vn(dayActual(i))} · dự trù ${vn(dayEst(i))}</span></h3>
   ${items.map(o=>`<div class="br"><span>${esc(o.s.n)}${o.N.t?`<br><span class="e">${esc(o.N.t)}</span>`:''}</span><span class="a">${num(o.N.a)?vn(num(o.N.a)):''}</span></div>`).join('')}
   ${ex.map((x,j)=>`<div class="br"><span>${esc(x.n)} <button class="del" data-dx="${i}|${j}">xoá</button></span><span class="a">${vn(num(x.a))}</span></div>`).join('')}
-  <form class="xin" data-day="${i}"><input placeholder="Khoản khác (ăn vặt, quà...)" required><input inputmode="numeric" placeholder="số tiền" required><button class="btn">+</button></form></div>`}).join('');
+  <form class="xin" data-day="${i}"><input placeholder="Ăn gì, mua gì..." required><input inputmode="numeric" placeholder="số tiền" required><button class="btn">+</button></form></div>`}).join('');
  $('cost').innerHTML=`<div class="card"><h3>Vé, chỗ ở và chi phí chung</h3>${fx}</div>${days}`;
  tot();
 }
