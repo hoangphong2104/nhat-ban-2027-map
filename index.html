@@ -1,23 +1,33 @@
 <!DOCTYPE html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Nhật Bản 3/2027 · Bản đồ</title>
+<title>Nhật Bản 12/3 → 21/3/2027</title>
 <style>
-:root{--bg:#FAF8F4;--sf:#fff;--bd:#EAE5DB;--ink:#2E2B25;--mu:#7d7566;--am:#B8752E;--ams:#F3E4CC;--te:#4F7C77;--tes:#DEEBE9;--co:#B5654F;--cos:#F3E1DA}
-*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif}
-.w{max-width:640px;margin:0 auto;padding:0 14px 60px}
-h1{font:700 26px/1.15 Georgia,serif;margin:18px 0 4px}.sub{color:var(--mu);font-size:13.5px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0;position:sticky;top:0;background:var(--bg);z-index:2}
-.chip{flex:none;border:1px solid var(--bd);background:var(--sf);border-radius:999px;padding:7px 12px;font:600 13px system-ui;color:var(--mu);min-height:44px;cursor:pointer}
+:root{--bg:#FAF8F4;--sf:#fff;--bd:#EAE5DB;--ink:#2E2B25;--mu:#7d7566;--am:#B8752E;--ams:#F3E4CC;--te:#4F7C77;--tes:#DEEBE9;--co:#B5654F;--cos:#F3E1DA;--sa:#5F855F;--sas:#E1EBE0}
+*{box-sizing:border-box;min-width:0}body{margin:0;overflow-x:clip;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+.w{max-width:640px;margin:0 auto;padding:0 14px 24px}
+h1{font:700 25px/1.15 Georgia,serif;margin:16px 0 2px}.sub{color:var(--mu);font-size:13px}
+.panel{display:none}.panel.on{display:block}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0;position:sticky;top:0;background:var(--bg);z-index:2;scrollbar-width:none}
+.chip{flex:none;border:1px solid var(--bd);background:var(--sf);border-radius:999px;padding:6px 12px;font:600 13px system-ui;color:var(--mu);min-height:44px;cursor:pointer}
 .chip small{display:block;font-weight:500;font-size:11px}.chip.on{background:var(--am);border-color:var(--am);color:#fff}
-h2{font:700 20px Georgia,serif;margin:6px 0 2px}.dsub{color:var(--mu);font-size:13px;margin-bottom:10px}
-.map{width:100%;height:340px;border:0;border-radius:12px;background:#e9e6df;display:block}
-.big{display:inline-flex;align-items:center;gap:6px;margin:8px 0 14px;min-height:42px;padding:8px 13px;border-radius:9px;background:var(--te);color:#fff;font-weight:600;text-decoration:none;font-size:14px}
+.dh{display:flex;gap:10px;align-items:flex-start}.dh>div{flex:1}
+h2{font:700 20px Georgia,serif;margin:4px 0 2px}.dsub{color:var(--mu);font-size:13px}
+.sum{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}.pill{font:600 12px system-ui;padding:3px 9px;border-radius:6px;background:var(--ams);color:var(--am)}.pill.g{background:var(--sas);color:var(--sa)}
+.edit{flex:none;border:1px solid var(--bd);background:var(--sf);color:var(--mu);border-radius:9px;padding:0 10px;min-height:36px;font:600 12.5px system-ui;cursor:pointer;margin-top:6px}
+.edit.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .st{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-bottom:10px}
 .row{display:flex;gap:10px;align-items:flex-start}
 .num{flex:none;width:26px;height:26px;border-radius:50%;background:var(--am);color:#fff;font:700 13px/26px system-ui;text-align:center;margin-top:2px}
-.tm{font:600 12px ui-monospace,monospace;color:var(--am)}.nm{font-weight:600}.q{font-size:12px;color:var(--mu)}
-.tools{margin-left:auto;display:flex;gap:4px;flex:none}.tools button{border:1px solid var(--bd);background:var(--bg);border-radius:8px;width:36px;height:36px;font-size:16px;cursor:pointer;color:var(--ink)}
+.tm{font:600 12px ui-monospace,monospace;color:var(--am)}.nm{font-weight:600}.o{font-size:13px;color:var(--mu)}
+.cost{display:inline-block;margin-top:5px;font:600 12px system-ui;color:var(--am);background:var(--ams);padding:2px 8px;border-radius:6px}
+.tip{margin-top:6px;padding:7px 9px;background:var(--cos);color:var(--co);border-radius:8px;font-size:13px;line-height:1.45}
+.tools{display:none;gap:6px;margin-top:8px}.editing .tools{display:flex}
+.tools button{border:1px solid var(--bd);background:var(--bg);border-radius:8px;min-width:40px;height:34px;font-size:14px;cursor:pointer;color:var(--ink);padding:0 10px}
+.nt{margin-top:8px}.nt summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--te);min-height:34px;display:flex;align-items:center;gap:6px}
+.nt summary b{color:var(--sa)}
+.nt textarea,.nt input,.add input,.xin input{font:16px system-ui;width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--ink)}
+.nt textarea{min-height:60px;resize:vertical}.nt label{display:block;font-size:12px;color:var(--mu);margin:6px 0 3px}
 .how{margin:-2px 0 10px 13px;padding:8px 0 4px 20px;border-left:2px dashed var(--bd)}
 .hh{font-size:12px;color:var(--mu);font-weight:600;margin-bottom:4px}
 .sp{list-style:none;margin:0;padding:0;display:grid;gap:6px}
@@ -25,29 +35,47 @@ h2{font:700 20px Georgia,serif;margin:6px 0 2px}.dsub{color:var(--mu);font-size:
 .md{flex:none;font:700 11px system-ui;padding:3px 7px;border-radius:6px;min-width:52px;text-align:center;margin-top:1px}
 .md-w{background:#E1EBE0;color:#466b46}.md-t{background:#DEE6F3;color:#2f5597}.md-b{background:#F3E4CC;color:#8a5a1d}.md-f{background:#e6e1f3;color:#5b4a99}.md-x{background:#f3eecc;color:#7a6a12}.md-u{background:#eee;color:#666}
 .src{font-size:12px;color:var(--mu);margin:6px 0 0;line-height:1.5}.src a{color:var(--te)}
-.gm{display:inline-block;margin:8px 0 0;font-size:13px;color:var(--te);font-weight:600}
-.seg{width:100%;height:260px;border:0;border-radius:10px;display:block;margin-top:8px;background:#e9e6df}
-
-.leg summary{cursor:pointer;color:var(--te);font-weight:600;font-size:13.5px;min-height:40px;display:flex;align-items:center}
-.leg iframe{width:100%;height:300px;border:0;border-radius:10px;display:block}
-.leg a{font-size:13px;color:var(--te)}
-.add{background:var(--sf);border:1.5px dashed var(--bd);border-radius:12px;padding:12px;display:grid;gap:8px;margin:6px 0 16px}
-.add input{font:16px system-ui;padding:9px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg)}
-.add button,.ghost{font:600 14px system-ui;min-height:42px;border-radius:9px;border:0;background:var(--am);color:#fff;cursor:pointer}
-.ghost{background:none;border:1px solid var(--bd);color:var(--mu);padding:0 12px}
+.seg{width:100%;height:240px;border:0;border-radius:10px;display:block;margin-top:8px;background:#e9e6df}
+.gm{display:inline-block;margin:6px 0 0;font-size:13px;color:var(--te);font-weight:600}
+.add{display:none;background:var(--sf);border:1.5px dashed var(--bd);border-radius:12px;padding:12px;gap:8px;margin:6px 0 16px}.editing .add{display:grid}
+.btn{font:600 14px system-ui;min-height:42px;border-radius:9px;border:0;background:var(--am);color:#fff;cursor:pointer;padding:0 14px}
+.ghost{background:none;border:1px solid var(--bd);color:var(--mu)}
 .note{font-size:12.5px;color:var(--mu)}
-.tip{margin-top:6px;padding:7px 9px;background:var(--cos);color:var(--co);border-radius:8px;font-size:13px;line-height:1.45}
-.lk{display:inline-block;margin-top:8px;color:var(--te);font-weight:600;font-size:14px}
-.info{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:4px 12px;margin:12px 0 0}
-.info summary{cursor:pointer;font-weight:700;color:var(--te);min-height:44px;display:flex;align-items:center}
-.info h3{font:700 15px system-ui;margin:12px 0 6px}
-.t{width:100%;border-collapse:collapse;font-size:13.5px}.t td{padding:6px 4px;border-top:1px solid var(--bd);vertical-align:top}.t td:first-child{white-space:nowrap;color:var(--mu);padding-right:10px}.t .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:6px 12px 10px;margin:0 0 12px}
+.card h3{font:700 15px system-ui;margin:8px 0 4px}.card h3 span{display:block;font-weight:600;color:var(--am);font-size:13px;margin-top:2px}
+.br{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:7px 0;border-top:1px solid var(--bd);font-size:13.5px}
+.br .a{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.br .e{color:var(--mu);font-size:12px}
+.br.paid .a{color:var(--sa);font-weight:600}
+.stats{display:flex;gap:10px;margin:12px 0}.stat{flex:1;background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:10px 12px}
+.stat .l{font-size:12px;color:var(--mu);font-weight:600}.stat .v{font:700 17px system-ui;margin-top:2px;font-variant-numeric:tabular-nums}.stat.a .v{color:var(--sa)}.stat.e .v{color:var(--am)}
+.rate{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mu)}.rate input{width:70px;font:16px system-ui;padding:6px 8px;border:1px solid var(--bd);border-radius:8px;text-align:right}
+.xin{display:grid;grid-template-columns:minmax(0,1fr) 96px 44px;gap:6px;margin-top:8px}
+.del{border:0;background:none;color:var(--co);font-size:13px;cursor:pointer;padding:0 4px}
+.t{width:100%;border-collapse:collapse;font-size:13.5px}.t td{padding:7px 4px;border-top:1px solid var(--bd);vertical-align:top}.t td:first-child{white-space:nowrap;color:var(--mu);padding-right:10px}
+.tg{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:14px}.tg b{display:block;font-size:12px;color:var(--te);margin-bottom:2px}
+nav.bot{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-top:1px solid var(--bd);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.nb{background:none;border:0;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:2px;font:600 11px system-ui;cursor:pointer;min-height:44px;padding:4px 10px;border-radius:10px}
+.nb.on{color:var(--am)}.nb svg{width:20px;height:20px}
 :focus-visible{outline:2px solid var(--te);outline-offset:2px}
-</style></head><body><div class="w">
+</style></head><body>
+<div class="w">
 <h1>Nhật Bản 12/3 → 21/3/2027</h1>
-<div class="sub">Bản đồ Google từng ngày. Thêm, bớt, đổi thứ tự điểm thì bản đồ và đường đi tự cập nhật.</div>
-<p class="note">Mỗi chặng ghi nguồn đã dùng để kiểm tra (tra tháng 12/2026). Chặng nào chỉ đi bộ ngắn thì lấy theo Google Maps. Giờ tàu, giá vé và tuyến bus có thể đổi, nên trước mỗi chặng hãy mở trong app Google Maps để xem giờ thật.</p>
-<details class="info"><summary>Vé máy bay, khách sạn và các khoản đã chi</summary>
+<div class="sub">Tokyo – Kyoto – Osaka · bay Air China</div>
+
+<section class="panel on" id="p-plan">
+<div class="chips" id="chips"></div>
+<div id="day"></div>
+<p class="note">Các bước đi tàu đã đối chiếu nguồn (tra tháng 12/2026). Trước mỗi chặng nên mở trong app Google Maps để xem giờ tàu thật. Ghi chép và số tiền bạn nhập được lưu trên máy này.</p>
+</section>
+
+<section class="panel" id="p-cost">
+<div class="stats"><div class="stat e"><div class="l">Dự trù</div><div class="v" id="sE">0đ</div></div><div class="stat a"><div class="l">Đã chi</div><div class="v" id="sA">0đ</div></div></div>
+<label class="rate">Tỷ giá 1 ¥ = <input id="rate" inputmode="decimal"> đ</label>
+<div id="cost"></div>
+<p class="note">Tiền đã chi từng điểm lấy từ mục "Ghi chép & chi tiêu" ở tab Lịch trình. Dự trù chưa gồm mua sắm.</p>
+</section>
+
+<section class="panel" id="p-book"><div style="padding-top:10px">
 <h3>Vé máy bay (Air China, đã thanh toán)</h3>
 <table class="t"><tr><td>Đi · T6 12/3</td><td>CA742 Nội Bài 13:30 → Bắc Kinh 18:15 (quá cảnh 17 tiếng 40 phút)</td></tr>
 <tr><td>T7 13/3</td><td>CA167 Bắc Kinh 11:55 → Tokyo Haneda 16:20</td></tr>
@@ -61,16 +89,20 @@ h2{font:700 20px Georgia,serif;margin:6px 0 2px}.dsub{color:var(--mu);font-size:
 <tr><td>17/3</td><td>Hotel Livemax BUDGET Kyoto Gojo · 698-2 Kakimoto-cho, Shimogyo · 1 đêm · từ 1.885.220đ (giá khởi điểm trên Agoda). Nên ở gần ga Kiyomizu-Gojo hoặc Shichijo</td></tr>
 <tr><td>18–19/3</td><td>Hotel Livemax Osaka Yodoyabashi · 2-6-9 Awajimachi, Chuo · 2 đêm · 81,24 USD</td></tr>
 <tr><td>20/3</td><td>Quá cảnh Thượng Hải (sân bay Phố Đông)</td></tr></table>
-<h3>Đã chi</h3>
-<table class="t"><tr><td>24/12/2026</td><td>Vé máy bay Air China, 2 người (Traveloka)</td><td class="n">18.804.677đ</td></tr>
-<tr><td>24/12/2026</td><td>Phí visa (Hanoitourist)</td><td class="n">5.800.000đ</td></tr>
-<tr><td></td><td><b>Tổng đã chi</b></td><td class="n"><b>24.604.677đ</b></td></tr></table>
-</details>
-<div class="chips" id="chips"></div>
-<div id="day"></div>
-<p class="note">Thay đổi lưu trên máy này. <button class="ghost" id="reset">Khôi phục lịch gốc của ngày này</button></p>
+
+</div></section>
+
+<section class="panel" id="p-tips"><h2 style="margin-top:14px">Mẹo đi Nhật</h2><div id="tips"></div></section>
 </div>
+
+<nav class="bot">
+<button class="nb on" data-p="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 3v3M16 3v3"/></svg>Lịch trình</button>
+<button class="nb" data-p="cost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M2 10h20M16 15h2"/></svg>Chi phí</button>
+<button class="nb" data-p="book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21V8l9-5 9 5v13M9 21v-6h6v6"/></svg>Vé & ở</button>
+<button class="nb" data-p="tips"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z"/></svg>Mẹo</button>
+</nav>
 <script>
+{
 const D0=[
 {k:'d0',c:'12/3 · T6',t:'Hà Nội → Bắc Kinh',s:'Bay trưa, tối quá cảnh qua đêm ở Bắc Kinh',e:[
  {t:'10:30',n:'Có mặt sân bay Nội Bài, nhà ga T2',q:'Noi Bai International Airport Terminal 2',v:250000,o:'Grab ra sân bay',tip:'Mang ổ chuyển đổi điện (Nhật dùng phích dẹt 2 chân, 100V).'},
@@ -139,22 +171,7 @@ const D0=[
 ]},
 ];
 const LL={"Beijing Capital International Airport Terminal 3": [40.0522, 116.611], "Haneda Airport Terminal 3": [35.5446, 139.768], "Haneda Airport Terminal 3 Station": [35.5443, 139.7686], "Noi Bai International Airport Terminal 2": [21.21889, 105.80446], "Shanghai Pudong International Airport Terminal 2": [31.14274, 121.80411], "Shanghai Pudong International Airport": [31.14274, 121.80411], "Narita International Airport Terminal 1": [35.7631, 140.38637], "Narita Airport Terminal 1 Station": [35.7654, 140.38599], "Hotel Livemax Shinjuku Kabukicho": [35.69655, 139.70437], "Omoide Yokocho Shinjuku": [35.69302, 139.6997], "Busta Shinjuku": [35.68882, 139.70069], "Chureito Pagoda": [35.50129, 138.80136], "Kawaguchiko Station": [35.49856, 138.76834], "Oishi Park Lake Kawaguchi": [35.52329, 138.74654], "Lawson Kawaguchiko Station Mae": [35.50316, 138.76927], "Senso-ji": [35.7134, 139.79553], "Nakamise Shopping Street": [35.7118, 139.7964], "Meiji Jingu": [35.67484, 139.69963], "Takeshita Street": [35.67116, 139.70496], "Shibuya Scramble Crossing": [35.6595, 139.7005], "Maihama Station": [35.63585, 139.88376], "Tokyo Disneyland Bus Terminal": [35.63618, 139.88099], "Tokyo Disneyland": [35.63266, 139.88142], "VIP Liner Kyoto Lounge": [34.985, 135.759], "Kimono rental Kiyomizu-zaka Kyoto": [34.99574, 135.7818], "Kiyomizu-dera": [34.9943, 135.78444], "Hotel Livemax BUDGET Kyoto Gojo": [34.99572, 135.7509], "Pontocho Alley": [35.00425, 135.77121], "Fushimi Inari Taisha": [34.96752, 135.77971], "Yodoyabashi Station": [34.69164, 135.50095], "Hotel Livemax Osaka Yodoyabashi": [34.68686, 135.50508], "Dotonbori Glico Sign": [34.66903, 135.50157], "Shinsaibashi-suji Shopping Street": [34.67067, 135.50133], "Minoh-Kayano Station": [34.8321, 135.48924], "Katsuo-ji Temple": [34.86562, 135.49226], "Shinsekai Osaka": [34.65209, 135.50619], "Tsutenkaku Tower": [34.65254, 135.50631], "Rinku Town Station": [34.41075, 135.29966], "Rinku Premium Outlets": [34.40629, 135.29523], "Kansai International Airport Terminal 1": [34.43433, 135.2442]};
-const KEY='jp27-maps';
-let ED={};try{ED=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ED))}catch(e){}};
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const enc=encodeURIComponent;
-let cur=0;{const m=/^#ngay-(\d)$/.exec(location.hash);if(m)cur=+m[1]}
-const TIP={};D0.forEach(d=>d.e.forEach(x=>{if(x.q&&x.tip)TIP[x.q]=(TIP[x.q]?TIP[x.q]+' ':'')+x.tip}));
-const stops=i=>ED[i]||D0[i].e.filter(x=>x.q).map(x=>({t:x.t,n:x.n,q:x.q}));
-const loc=s=>GQ[s.q]||s.q;
-const dirEmbed=(a,b)=>`https://maps.google.com/maps?saddr=${enc(loc(a))}&daddr=${enc(loc(b))}&dirflg=r&hl=vi&output=embed`;
-const dirOpen=(a,b)=>`https://www.google.com/maps/dir/?api=1&origin=${enc(loc(a))}&destination=${enc(loc(b))}&travelmode=transit`;
-function dayEmbed(S){if(S.length===1)return `https://maps.google.com/maps?q=${enc(S[0].q)}&hl=vi&z=15&output=embed`;
- return `https://maps.google.com/maps?saddr=${enc(loc(S[0]))}&daddr=${S.slice(1).map(s=>enc(loc(s))).join('+to:')}&dirflg=w&hl=vi&output=embed`}
-function dayOpen(S){const o=S[0].q,d=S[S.length-1].q,w=S.slice(1,-1).map(s=>s.q).join('|');return `https://www.google.com/maps/dir/?api=1&origin=${enc(o)}&destination=${enc(d)}${w?'&waypoints='+enc(w):''}`}
-const GM='Google Maps (bản đồ chặng ngay bên dưới)';
-const S_={
+const SRC_={
 hnd1:['NearMe: từ Haneda đi Shinjuku','https://blog.nearme.jp/en/blog/2020-05-19-haneda-airport-access-from-shinjuku/'],
 hnd2:['NearMe: đến nhà ga quốc tế Haneda','https://blog.nearme.jp/en/blog/2020-12-01-haneda-airport-international-terminal-guide/'],
 hnd3:['Sân bay Haneda: tàu và monorail','https://tokyo-haneda.com/en/access/train'],
@@ -197,7 +214,7 @@ rinku:['Osaka Info: Rinku Premium Outlets','https://osaka-info.jp/en/spot/rinku-
 nankaiR:['Nankai: ga Rinku Town','https://www.nankai.co.jp/en_railway/traffic/station/rinkutown.html'],
 };
 const GQ={'Hotel Livemax Shinjuku Kabukicho':'東京都新宿区歌舞伎町2丁目33-3','VIP Liner Kyoto Lounge':'京都府京都市南区西九条鳥居口町6'};
-// mỗi chặng: s = các bước, r = nguồn
+const GM='Google Maps (bản đồ chặng ngay bên dưới)';
 const R={
 "Noi Bai International Airport Terminal 2>Beijing Capital International Airport Terminal 3":{s:[["Bay","Air China CA742, 13:30 → 18:15 (giờ Bắc Kinh)"]],r:['Vé Air China của bạn']},
 "Haneda Airport Terminal 3>Haneda Airport Terminal 3 Station":{s:[["Đi bộ","Ga Keikyu và monorail nằm ngay trong nhà ga T3, đi theo biển chỉ đường đến tàu"]],r:['hnd3']},
@@ -242,37 +259,108 @@ const START={
 "Minoh-Kayano Station":{s:[["Tàu","Tuyến Midosuji từ Yodoyabashi, chọn chuyến ghi đích \"Minoh-kayano\", đi thẳng đến ga cuối, không đổi tàu"]],r:['kitakyu','midosuji']},
 "Rinku Town Station":{s:[["Tàu","Tuyến Midosuji Yodoyabashi → Namba, khoảng 6–10 phút"],["Tàu","Tàu Nankai từ Namba đến Rinku Town, khoảng 36 phút, ~¥600–700/người"]],r:['midosuji','rinkuR']},
 };
-
-
+const HOTEL={d2:'Hotel Livemax Shinjuku Kabukicho',d3:'Hotel Livemax Shinjuku Kabukicho',d4:'Hotel Livemax Shinjuku Kabukicho',d6:'Hotel Livemax BUDGET Kyoto Gojo',d7:'Hotel Livemax Osaka Yodoyabashi',d8:'Hotel Livemax Osaka Yodoyabashi'};
+const TIPS=[
+ ['Tiền','Đổi khoảng ¥80.000–100.000 tiền mặt. Tủ khoá, xe bus và quán nhỏ nhiều nơi chỉ nhận tiền mặt.'],
+ ['Tiền','Hoá đơn từ ¥5.500 mới được hoàn thuế. Có thể làm hoàn thuế trên website.'],
+ ['Đi lại','Cài Suica qua Apple Pay để đi tàu, nạp bằng thẻ ngay trong Apple Pay.'],
+ ['Đi lại','Mua vé express bus ở quầy. Ở Kyoto đi xe bus tiện hơn tàu.'],
+ ['Đi lại','Đi với vali to thì tìm đường dành cho xe lăn để có thang máy.'],
+ ['Thời tiết','Tháng 3 khoảng 5–13°C đầu tháng, 8–16°C cuối tháng, hay có gió. Mặc nhiều lớp, mang ô gấp.'],
+ ['Hoa anh đào','Tokyo thường nở khoảng 20–25/3, Kyoto và Osaka tương tự. Chuyến đi có thể gặp hoa vừa hé, xem dự báo 2027 vào tháng 1–2.'],
+ ['Núi Phú Sĩ','Xem dự báo thấy núi theo từng buổi ở fuji-san.info, càng gần ngày càng chính xác (nên xem trước 3 ngày).'],
+ ['Ăn uống','Trên Google Maps, quán từ 3,5 sao trở lên ở Nhật đã là ngon.'],
+ ['Đặt phòng','Jalan và Rakuten (trang cho người Nhật) thường có giá tốt hơn.'],
+ ['Đồ mang','Cầm sẵn ổ chuyển đổi điện.'],
+ ['Quá cảnh','Chiều đi quá cảnh Bắc Kinh, chiều về quá cảnh Thượng Hải, đều qua đêm: hỏi Air China về khách sạn quá cảnh. Cài Alipay hoặc WeChat Pay.'],
+ ['Visa','Visa 1 lần có hạn 3 tháng từ ngày cấp. Chỉ thanh toán vé không hoàn sau khi có visa.'],
+];
+const FIX=[
+ {id:'fl',n:'Vé máy bay Air China, 2 người',v:18834398,paid:18804677,pd:'24/12'},
+ {id:'visa',n:'Phí visa (Hanoitourist)',v:5800000,paid:5800000,pd:'24/12'},
+ {id:'h1',n:'Khách sạn Tokyo, 3 đêm',v:5789383},
+ {id:'h2',n:'Khách sạn Kyoto, 1 đêm (giá khởi điểm)',v:1885220},
+ {id:'h3',n:'Khách sạn Osaka, 2 đêm (81,24 USD)',v:2112000},
+ {id:'vip',n:'Xe đêm VIP Liner, 2 người',y:16000},
+ {id:'tr',n:'Khách sạn quá cảnh Bắc Kinh, Thượng Hải (nếu được ra ngoài)',v:3600000},
+ {id:'es',n:'eSIM Nhật và Trung Quốc',v:300000},
+ {id:'in',n:'Bảo hiểm du lịch',v:600000},
+ {id:'dp',n:'Dự phòng',v:3000000},
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const enc=encodeURIComponent;
+const KEY='jp27-web';let S={ed:{},nt:{},ex:{},fx:{},rate:165};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+try{const old=JSON.parse(localStorage.getItem('jp27-maps')||'null');if(old&&!Object.keys(S.ed).length)S.ed=old}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const num=v=>parseInt(String(v||'').replace(/\D/g,''))||0;
+const vn=n=>Math.round(n).toLocaleString('vi-VN')+'đ';
+const est=x=>(x.v||0)+(x.y||0)*S.rate;
+let cur=0,editing=false;{const m=/^#ngay-(\d)$/.exec(location.hash);if(m)cur=+m[1]}
+const stops=i=>S.ed[i]||D0[i].e.filter(x=>x.q).map(x=>({t:x.t,n:x.n,q:x.q,o:x.o,tip:x.tip,y:x.y,v:x.v}));
+const flights=i=>D0[i].e.filter(x=>x.f);
+const loc=s=>GQ[s.q]||s.q;
+const dirEmbed=(a,b)=>`https://maps.google.com/maps?saddr=${enc(loc(a))}&daddr=${enc(loc(b))}&dirflg=r&hl=vi&output=embed`;
+const dirOpen=(a,b)=>`https://www.google.com/maps/dir/?api=1&origin=${enc(loc(a))}&destination=${enc(loc(b))}&travelmode=transit`;
+const nk=(i,s)=>D0[i].k+'|'+s.q+'|'+s.n;
 const kmOf=(a,b)=>{const A=LL[a.q],B=LL[b.q];if(!A||!B)return null;const r=Math.PI/180,x=Math.sin((B[0]-A[0])*r/2)**2+Math.cos(A[0]*r)*Math.cos(B[0]*r)*Math.sin((B[1]-A[1])*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
 function how(a,b){const k=a.q+'>'+b.q;if(R[k])return R[k];const F=x=>({s:x,r:[GM]});const d=kmOf(a,b);
- if(d===null)return F([['Chưa rõ','Điểm mới thêm: xem bản đồ và link Google Maps bên dưới để biết đi bộ hay đi tàu']]);
+ if(d===null)return F([['Chưa rõ','Điểm mới thêm: xem bản đồ và link Google Maps bên dưới']]);
  if(d<0.05)return F([['Đi bộ','Cùng một chỗ']]);
  if(d<1.3)return F([['Đi bộ','Khoảng '+Math.max(2,Math.round(d*1.3/4.5*60))+' phút (ước tính theo khoảng cách)']]);
- return F([['Tàu/bus','Cách khoảng '+(d<10?d.toFixed(1).replace('.',','):Math.round(d))+' km đường chim bay. Xem tuyến tàu trên bản đồ và link Google Maps bên dưới']])}
-const steps=H=>`<ol class="sp">${H.s.map(([m,t])=>`<li><span class="md md-${{'Đi bộ':'w','Tàu':'t','Bus':'b','Bay':'f','Taxi':'x'}[m]||'u'}">${esc(m)}</span><span>${esc(t)}</span></li>`).join('')}</ol><div class="src">Nguồn: ${H.r.map(x=>S_[x]?`<a href="${S_[x][1]}" target="_blank" rel="noopener">${esc(S_[x][0])}</a>`:esc(x)).join(' · ')}</div>`;
-function legHTML(a,b,i){return `<div class="how"><div class="hh">Điểm ${i} → điểm ${i+1}</div>${steps(how(a,b))}
- ${segMap(a,b,'Bản đồ chặng '+i+' đến '+(i+1))}</div>`}
-const HOTEL={d2:'Hotel Livemax Shinjuku Kabukicho',d3:'Hotel Livemax Shinjuku Kabukicho',d4:'Hotel Livemax Shinjuku Kabukicho',d6:'Hotel Livemax BUDGET Kyoto Gojo',d7:'Hotel Livemax Osaka Yodoyabashi',d8:'Hotel Livemax Osaka Yodoyabashi'};
-const segMap=(a,b,t)=>`<iframe class="seg" loading="lazy" title="${esc(t)}" src="${dirEmbed(a,b)}"></iframe><a class="gm" href="${dirOpen(a,b)}" target="_blank" rel="noopener">Mở chặng này trong app Google Maps (giờ tàu, sân ga)</a>`;
-function startHTML(s){const h=HOTEL[D0[cur].k];if(!h||h===s.q)return '';const a={q:h};
- return `<div class="how"><div class="hh">Từ khách sạn đến điểm 1</div>${steps(START[s.q]||how(a,s))}${segMap(a,s,'Bản đồ từ khách sạn đến điểm 1')}</div>`}
-function chips(){document.getElementById('chips').innerHTML=D0.map((d,i)=>`<button class="chip${i===cur?' on':''}" data-i="${i}"><small>${esc(d.c)}</small>Ngày ${i}</button>`).join('')}
+ return F([['Tàu/bus','Cách khoảng '+(d<10?d.toFixed(1).replace('.',','):Math.round(d))+' km đường chim bay, xem tuyến tàu trên bản đồ bên dưới']])}
+const steps=H=>`<ol class="sp">${H.s.map(([m,t])=>`<li><span class="md md-${{'Đi bộ':'w','Tàu':'t','Bus':'b','Bay':'f','Taxi':'x'}[m]||'u'}">${esc(m)}</span><span>${esc(t)}</span></li>`).join('')}</ol><div class="src">Nguồn: ${H.r.map(x=>SRC_[x]?`<a href="${SRC_[x][1]}" target="_blank" rel="noopener">${esc(SRC_[x][0])}</a>`:esc(x)).join(' · ')}</div>`;
+const segMap=(a,b,t)=>`<iframe class="seg" loading="lazy" title="${esc(t)}" src="${dirEmbed(a,b)}"></iframe><a class="gm" href="${dirOpen(a,b)}" target="_blank" rel="noopener">Mở chặng này trong app Google Maps</a>`;
+const legHTML=(a,b,i)=>`<div class="how"><div class="hh">Điểm ${i} → điểm ${i+1}</div>${steps(how(a,b))}${segMap(a,b,'Chặng '+i)}</div>`;
+function startHTML(s){const h=HOTEL[D0[cur].k];if(!h||h===s.q)return '';const a={q:h};return `<div class="how"><div class="hh">Từ khách sạn đến điểm 1</div>${steps(START[s.q]||how(a,s))}${segMap(a,s,'Từ khách sạn')}</div>`}
+const dayActual=i=>stops(i).reduce((t,s)=>t+num((S.nt[nk(i,s)]||{}).a),0)+(S.ex[i]||[]).reduce((t,x)=>t+num(x.a),0);
+const dayEst=i=>D0[i].e.reduce((t,x)=>t+est(x),0);
+function chips(){$('chips').innerHTML=D0.map((d,i)=>`<button class="chip${i===cur?' on':''}" data-i="${i}"><small>${esc(d.c)}</small>Ngày ${i}</button>`).join('')}
 function render(){
- const d=D0[cur],S=stops(cur);
- document.getElementById('day').innerHTML=`<h2>${esc(d.t)}</h2><div class="dsub">${esc(d.s)}</div>
- <p class="note" style="margin:4px 0 14px">Mỗi chặng có bản đồ Google đi tàu riêng ngay bên dưới.</p>
- ${S.map((s,i)=>`${i?legHTML(S[i-1],s,i):startHTML(s)}
- <div class="st"><div class="row"><span class="num">${i+1}</span><div><div class="tm">${esc(s.t||'')}</div><div class="nm">${esc(s.n)}</div><div class="q">${esc(s.q)}</div>${TIP[s.q]?`<div class="tip"><b>Mẹo</b> ${esc(TIP[s.q])}</div>`:''}</div>
- <div class="tools"><button data-a="up" data-k="${i}" aria-label="Lên">↑</button><button data-a="dn" data-k="${i}" aria-label="Xuống">↓</button><button data-a="rm" data-k="${i}" aria-label="Xoá">✕</button></div></div></div>`).join('')}
- <form class="add" id="add"><b>Thêm điểm vào ngày này</b><input id="an" placeholder="Tên điểm, ví dụ: Tokyo Tower" required><input id="at" placeholder="Giờ (không bắt buộc), ví dụ 15:00"><button>Thêm vào cuối ngày</button></form>`;
+ const d=D0[cur],S_=stops(cur),fl=flights(cur);
+ $('day').className=editing?'editing':'';
+ $('day').innerHTML=`<div class="dh"><div><h2>${esc(d.t)}</h2><div class="dsub">${esc(d.s)}</div></div><button class="edit${editing?' on':''}" id="ed">${editing?'Xong':'Sửa lịch'}</button></div>
+ <div class="sum"><span class="pill">Dự trù ${vn(dayEst(cur))}</span><span class="pill g">Đã chi ${vn(dayActual(cur))}</span>${fl.map(f=>`<span class="pill" style="background:#e6e1f3;color:#5b4a99">${esc(f.t)} · ${esc(f.n)} · ${esc(f.o||'')}</span>`).join('')}</div>
+ ${S_.map((s,i)=>{const N=S.nt[nk(cur,s)]||{};const c=est(s);return `${i?legHTML(S_[i-1],s,i):startHTML(s)}
+ <div class="st"><div class="row"><span class="num">${i+1}</span><div style="flex:1"><div class="tm">${esc(s.t||'')}</div><div class="nm">${esc(s.n)}</div>${s.o?`<div class="o">${esc(s.o)}</div>`:''}
+ ${c?`<span class="cost">Dự trù: ${s.y?'¥'+s.y.toLocaleString('vi-VN')+' ≈ ':''}${vn(c)}</span>`:''}${TIP[s.q]?`<div class="tip"><b>Mẹo</b> ${esc(TIP[s.q])}</div>`:''}
+ <details class="nt"${N.t||N.a?' open':''}><summary>Ghi chép & chi tiêu${num(N.a)?` · <b>đã chi ${vn(num(N.a))}</b>`:''}</summary>
+ <label>Ăn gì, mua gì, ghi chú</label><textarea data-nt="${esc(nk(cur,s))}" data-f="t" placeholder="Ví dụ: ramen Ichiran, ngon, xếp hàng 20 phút">${esc(N.t||'')}</textarea>
+ <label>Số tiền đã chi (đồng)</label><input inputmode="numeric" data-nt="${esc(nk(cur,s))}" data-f="a" value="${esc(N.a||'')}" placeholder="0"></details>
+ <div class="tools"><button data-a="up" data-k="${i}" aria-label="Lên">↑</button><button data-a="dn" data-k="${i}" aria-label="Xuống">↓</button><button data-a="rm" data-k="${i}">Xoá</button></div></div></div></div>`}).join('')}
+ <form class="add" id="add"><b>Thêm điểm vào ngày này</b><input id="an" placeholder="Tên điểm, ví dụ: Tokyo Tower" required><input id="at" placeholder="Giờ, ví dụ 15:00"><button class="btn">Thêm vào cuối ngày</button><button type="button" class="btn ghost" id="reset">Khôi phục lịch gốc của ngày này</button></form>`;
 }
-document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;cur=+b.dataset.i;history.replaceState(null,'','#ngay-'+cur);chips();render();scrollTo(0,0)});
-document.getElementById('day').addEventListener('toggle',e=>{const f=e.target.querySelector&&e.target.querySelector('iframe[data-src]');if(e.target.open&&f&&!f.src)f.src=f.dataset.src},true);
-document.getElementById('day').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const S=stops(cur).slice(),k=+b.dataset.k;
- if(b.dataset.a==='rm')S.splice(k,1);else{const j=b.dataset.a==='up'?k-1:k+1;if(j<0||j>=S.length)return;[S[k],S[j]]=[S[j],S[k]]}
- ED[cur]=S;save();render()});
-document.getElementById('day').addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('an').value.trim();if(!n)return;const S=stops(cur).slice();S.push({t:document.getElementById('at').value.trim(),n,q:n+', Japan'});ED[cur]=S;save();render()});
-document.getElementById('reset').onclick=()=>{delete ED[cur];save();render()};
+function cost(){
+ $('rate').value=S.rate;
+ const fx=FIX.map(x=>{const a=x.paid!=null?x.paid:num(S.fx[x.id]);return `<div class="br${x.paid!=null?' paid':''}"><span>${esc(x.n)}<br><span class="e">Dự trù ${vn(est(x))}${x.paid!=null?' · đã trả '+x.pd:''}</span></span>${x.paid!=null?`<span class="a">${vn(x.paid)}</span>`:`<input class="a" style="width:100px;font:16px system-ui;padding:6px 8px;border:1px solid var(--bd);border-radius:8px;text-align:right" inputmode="numeric" placeholder="đã chi" data-fx="${x.id}" value="${esc(S.fx[x.id]||'')}">`}</div>`}).join('');
+ const days=D0.map((d,i)=>{const items=stops(i).map(s=>({s,N:S.nt[nk(i,s)]||{}})).filter(o=>num(o.N.a)||o.N.t);const ex=S.ex[i]||[];
+  return `<div class="card"><h3>Ngày ${i} · ${esc(d.c.split(' ·')[0])} · ${esc(d.t)}<span>Đã chi ${vn(dayActual(i))} · dự trù ${vn(dayEst(i))}</span></h3>
+  ${items.map(o=>`<div class="br"><span>${esc(o.s.n)}${o.N.t?`<br><span class="e">${esc(o.N.t)}</span>`:''}</span><span class="a">${num(o.N.a)?vn(num(o.N.a)):''}</span></div>`).join('')}
+  ${ex.map((x,j)=>`<div class="br"><span>${esc(x.n)} <button class="del" data-dx="${i}|${j}">xoá</button></span><span class="a">${vn(num(x.a))}</span></div>`).join('')}
+  <form class="xin" data-day="${i}"><input placeholder="Khoản khác (ăn vặt, quà...)" required><input inputmode="numeric" placeholder="số tiền" required><button class="btn">+</button></form></div>`}).join('');
+ $('cost').innerHTML=`<div class="card"><h3>Vé, chỗ ở và chi phí chung</h3>${fx}</div>${days}`;
+ tot();
+}
+function tot(){let e=FIX.reduce((t,x)=>t+est(x),0);D0.forEach((d,i)=>e+=dayEst(i));
+ let a=FIX.reduce((t,x)=>t+(x.paid!=null?x.paid:num(S.fx[x.id])),0);D0.forEach((d,i)=>a+=dayActual(i));
+ $('sE').textContent=vn(e);$('sA').textContent=vn(a)}
+const TIP={};D0.forEach(d=>d.e.forEach(x=>{if(x.q&&x.tip)TIP[x.q]=x.tip}));
+$('tips').innerHTML=TIPS.map(t=>`<div class="tg"><b>${esc(t[0])}</b>${esc(t[1])}</div>`).join('');
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;cur=+b.dataset.i;history.replaceState(null,'','#ngay-'+cur);chips();render();scrollTo(0,0)});
+$('day').addEventListener('click',e=>{if(e.target.id==='ed'){editing=!editing;render();return}
+ if(e.target.id==='reset'){delete S.ed[cur];save();render();return}
+ const b=e.target.closest('[data-a]');if(!b)return;const L=stops(cur).slice(),k=+b.dataset.k;
+ if(b.dataset.a==='rm')L.splice(k,1);else{const j=b.dataset.a==='up'?k-1:k+1;if(j<0||j>=L.length)return;[L[k],L[j]]=[L[j],L[k]]}
+ S.ed[cur]=L;save();render()});
+$('day').addEventListener('input',e=>{const f=e.target.closest('[data-nt]');if(!f)return;const k=f.dataset.nt;S.nt[k]=S.nt[k]||{};S.nt[k][f.dataset.f]=f.value;save();
+ if(f.dataset.f==='a'){const sm=f.closest('details').querySelector('summary');sm.innerHTML='Ghi chép & chi tiêu'+(num(f.value)?` · <b>đã chi ${vn(num(f.value))}</b>`:'');document.querySelector('.pill.g').textContent='Đã chi '+vn(dayActual(cur))}});
+$('day').addEventListener('submit',e=>{e.preventDefault();const n=$('an').value.trim();if(!n)return;const L=stops(cur).slice();L.push({t:$('at').value.trim(),n,q:n+', Japan'});S.ed[cur]=L;save();render()});
+$('cost').addEventListener('input',e=>{const f=e.target.closest('[data-fx]');if(!f)return;S.fx[f.dataset.fx]=f.value;save();tot()});
+$('cost').addEventListener('submit',e=>{e.preventDefault();const f=e.target;const [n,a]=f.querySelectorAll('input');const i=+f.dataset.day;(S.ex[i]=S.ex[i]||[]).push({n:n.value.trim(),a:a.value});save();cost()});
+$('cost').addEventListener('click',e=>{const b=e.target.closest('[data-dx]');if(!b)return;const [i,j]=b.dataset.dx.split('|').map(Number);S.ex[i].splice(j,1);save();cost()});
+$('rate').addEventListener('input',e=>{const r=parseFloat(e.target.value.replace(',','.'));if(!(r>50&&r<500))return;S.rate=r;save();tot()});
+document.querySelectorAll('.nb').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nb').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.p));if(b.dataset.p==='cost')cost();if(b.dataset.p==='plan')render();scrollTo(0,0)}));
 chips();render();
+}
 </script></body></html>
