@@ -92,9 +92,9 @@ nav.bot{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(255,25
 <table class="t"><tr><td>12/3</td><td>Khách sạn quá cảnh Kaisheng Xingfeng (北京凯盛兴丰国际酒店), gần sân bay Bắc Kinh · Air China cấp · đã đặt</td></tr>
 <tr><td>13–15/3</td><td>Hotel Livemax Shinjuku-Kabukicho · 2-33-3 Kabukicho, Shinjuku · 3 đêm · đã đặt 4.705.994đ</td></tr>
 <tr><td>16/3</td><td>Xe đêm VIP Liner · 21:00 Tokyo Disneyland → 06:05 Kyoto · ¥16.000 cho 2 người</td></tr>
-<tr><td>17/3</td><td>Kyoto · 1 đêm · chưa đặt. Nên ở gần ga Kiyomizu-Gojo hoặc Shichijo (tuyến Keihan)</td></tr>
+<tr><td>17/3</td><td>Hotel Livemax Kyoto Kamogawamae · 161 Hayao-cho, Shimogyo-ku, Kyoto · cách ga Keihan Kiyomizu-Gojo khoảng 4 phút · 1 đêm · đã đặt 1.129.700đ</td></tr>
 <tr><td>18–19/3</td><td>Osaka · 2 đêm · chưa đặt. Nên ở gần ga Yodoyabashi</td></tr>
-<tr><td>20/3</td><td>Quá cảnh Thượng Hải (sân bay Phố Đông)</td></tr></table>
+<tr><td>20/3</td><td>Khách sạn quá cảnh miễn phí của Air China ở Thượng Hải (chuyến CA858) · đã đặt, hãng tự xếp khách sạn, xem tên trong app Air China</td></tr></table>
 
 </div></section>
 
@@ -150,15 +150,17 @@ const D0=[
  {t:'21:00',n:'Xe đêm VIP Liner đi Kyoto',q:'Tokyo Disneyland Bus Terminal',y:16000,o:'Ghế thường 4 hàng, ¥8.000/người',tip:'Lấy vali ra trước 20:30. Mang áo khoác mỏng và gối cổ.'},
 ]},
 {k:'d5',c:'17/3 · T4',t:'Kyoto: kimono và Kiyomizu',s:'Sáng sớm tới Kyoto, tối dạo Pontocho',e:[
- {t:'06:05',n:'Đến phòng chờ VIP Liner Kyoto, gửi đồ',q:'VIP Liner Kyoto Lounge',y:1000,tip:'Phòng chờ mở 6:00–10:00 và 12:00–23:50. Hỏi giá gửi hành lý tại quầy.'},
- {t:'08:30',n:'Thuê kimono ở Higashiyama',q:'Kimono rental Kiyomizu-zaka Kyoto',y:9000,tip:'Ở Kyoto đi xe bus tiện hơn tàu. Đặt kimono trước, chọn gói có làm tóc.'},
+ {t:'06:05',n:'Đến phòng chờ VIP Liner Kyoto',q:'VIP Liner Kyoto Lounge',o:'Nghỉ, rửa mặt, ăn sáng nhẹ',tip:'Phòng chờ mở 6:00–10:00 và 12:00–23:50.'},
+ {t:'06:45',n:'Bus về khách sạn, gửi vali ở lễ tân',q:'Hotel Livemax Kyoto Kamogawamae',y:460,o:'Chưa nhận phòng, chỉ gửi vali'},
+ {t:'08:30',n:'Thuê kimono ở Higashiyama',q:'Kimono rental Kiyomizu-zaka Kyoto',y:9000,tip:'Đặt kimono trước, chọn gói có làm tóc.'},
  {t:'10:00',n:'Chùa Kiyomizu-dera, dốc Sannenzaka',q:'Kiyomizu-dera',y:4000,o:'Vé chùa và ăn trưa'},
- {t:'15:00',n:'Trả kimono, lấy vali, nhận phòng',q:'Hotel Livemax BUDGET Kyoto Gojo',y:500},
+ {t:'15:00',n:'Trả kimono, nhận phòng Hotel Livemax Kyoto Kamogawamae',q:'Hotel Livemax Kyoto Kamogawamae'},
  {t:'18:30',n:'Ăn tối ở Pontocho',q:'Pontocho Alley',y:6000,o:'Hẻm quán ven sông Kamo'},
 ]},
 {k:'d6',c:'18/3 · T5',t:'Fushimi Inari → Osaka',s:'Cổng đỏ buổi sáng, tối ở Dotonbori',e:[
- {t:'07:00',n:'Đền Fushimi Inari',q:'Fushimi Inari Taisha',y:1500,o:'Ăn sáng quanh đền',tip:'Đi sớm trước 8 giờ. Leo đến ngã tư Yotsutsuji là đủ đẹp, lên đỉnh mất 2–3 tiếng.'},
- {t:'10:30',n:'Trả phòng, tàu Keihan sang Osaka',q:'Yodoyabashi Station',y:1000},
+ {t:'07:00',n:'Đền Fushimi Inari',q:'Fushimi Inari Taisha',y:1200,o:'Ăn sáng quanh đền',tip:'Đi sớm trước 8 giờ. Leo đến ngã tư Yotsutsuji là đủ đẹp, lên đỉnh mất 2–3 tiếng.'},
+ {t:'09:45',n:'Về khách sạn lấy vali, trả phòng',q:'Hotel Livemax Kyoto Kamogawamae',y:500},
+ {t:'10:30',n:'Tàu Keihan sang Osaka',q:'Yodoyabashi Station',y:1000},
  {t:'12:00',n:'Nhận phòng Hotel Livemax Osaka Yodoyabashi',q:'Hotel Livemax Osaka Yodoyabashi',y:3000,o:'Gửi đồ, ăn trưa'},
  {t:'17:00',n:'Dotonbori, biển Glico',q:'Dotonbori Glico Sign',y:7000,o:'Ăn vặt và ăn tối'},
  {t:'19:30',n:'Phố mua sắm Shinsaibashi',q:'Shinsaibashi-suji Shopping Street',y:500},
@@ -175,7 +177,7 @@ const D0=[
  {t:'09:30',n:'Rinku Premium Outlets',q:'Rinku Premium Outlets',y:2500,o:'Ăn trưa ở đây. Tiền mua sắm tính riêng.',tip:'Hoá đơn từ ¥5.500 trở lên mới được miễn thuế, mang hộ chiếu. Đồ miễn thuế để trong vali xách tay, đừng ký gửi vội.'},
  {t:'13:30',n:'Ra sân bay Kansai, nhà ga T1',q:'Kansai International Airport Terminal 1',y:800,o:'Có mặt quầy Air China trước 14:00 (2,5 tiếng trước giờ bay)'},
  {t:'16:30',n:'CA858',f:1,o:'Osaka, Kansai T1 · 16:30 → Thượng Hải, Phố Đông · 18:20'},
- {t:'18:20',n:'Đến sân bay Phố Đông, quá cảnh qua đêm',q:'Shanghai Pudong International Airport',v:700000,o:'Chờ khoảng 19 tiếng 45 phút',tip:'Hỏi Air China về khách sạn quá cảnh và việc được ra khỏi sân bay ở Thượng Hải.'},
+ {t:'18:20',n:'Đến sân bay Phố Đông, quá cảnh qua đêm',q:'Shanghai Pudong International Airport',v:700000,o:'Chờ khoảng 19 tiếng 45 phút',tip:'Đã đặt khách sạn quá cảnh miễn phí của Air China (hãng tự xếp khách sạn, không đổi được). Xem tên khách sạn và chỗ đón xe trong app Air China.'},
 ]},
 {k:'d9',c:'21/3 · CN',t:'Thượng Hải → Hà Nội',s:'Sáng làm thủ tục, chiều về tới nhà',e:[
  {t:'11:30',n:'Có mặt lại sân bay Phố Đông, làm thủ tục chuyến CA755',q:'Shanghai Pudong International Airport',o:'Trước giờ bay khoảng 2,5 tiếng. Nếu ra ngoài ngủ khách sạn thì rời khách sạn trước 10:30'},
@@ -183,7 +185,7 @@ const D0=[
  {t:'16:55',n:'Về tới Nội Bài',q:'Noi Bai International Airport Terminal 2',v:250000,o:'Grab về nhà'},
 ]},
 ];
-const LL={"Beijing Capital International Airport Terminal 3": [40.0522, 116.611], "Haneda Airport Terminal 3": [35.5446, 139.768], "Haneda Airport Terminal 3 Station": [35.5443, 139.7686], "Noi Bai International Airport Terminal 2": [21.21889, 105.80446], "Shanghai Pudong International Airport Terminal 2": [31.14274, 121.80411], "Shanghai Pudong International Airport": [31.14274, 121.80411], "Narita International Airport Terminal 1": [35.7631, 140.38637], "Narita Airport Terminal 1 Station": [35.7654, 140.38599], "Hotel Livemax Shinjuku Kabukicho": [35.69655, 139.70437], "Omoide Yokocho Shinjuku": [35.69302, 139.6997], "Busta Shinjuku": [35.68882, 139.70069], "Chureito Pagoda": [35.50129, 138.80136], "Kawaguchiko Station": [35.49856, 138.76834], "Oishi Park Lake Kawaguchi": [35.52329, 138.74654], "Lawson Kawaguchiko Station Mae": [35.50316, 138.76927], "Senso-ji": [35.7134, 139.79553], "Nakamise Shopping Street": [35.7118, 139.7964], "Meiji Jingu": [35.67484, 139.69963], "Takeshita Street": [35.67116, 139.70496], "Shibuya Scramble Crossing": [35.6595, 139.7005], "Maihama Station": [35.63585, 139.88376], "Tokyo Disneyland Bus Terminal": [35.63618, 139.88099], "Tokyo Disneyland": [35.63266, 139.88142], "VIP Liner Kyoto Lounge": [34.985, 135.759], "Kimono rental Kiyomizu-zaka Kyoto": [34.99574, 135.7818], "Kiyomizu-dera": [34.9943, 135.78444], "Hotel Livemax BUDGET Kyoto Gojo": [34.99572, 135.7509], "Pontocho Alley": [35.00425, 135.77121], "Fushimi Inari Taisha": [34.96752, 135.77971], "Yodoyabashi Station": [34.69164, 135.50095], "Hotel Livemax Osaka Yodoyabashi": [34.68686, 135.50508], "Dotonbori Glico Sign": [34.66903, 135.50157], "Shinsaibashi-suji Shopping Street": [34.67067, 135.50133], "Minoh-Kayano Station": [34.8321, 135.48924], "Katsuo-ji Temple": [34.86562, 135.49226], "Shinsekai Osaka": [34.65209, 135.50619], "Tsutenkaku Tower": [34.65254, 135.50631], "Rinku Town Station": [34.41075, 135.29966], "Rinku Premium Outlets": [34.40629, 135.29523], "Kansai International Airport Terminal 1": [34.43433, 135.2442]};
+const LL={"Hotel Livemax Kyoto Kamogawamae": [34.9963, 135.7684], "Beijing Capital International Airport Terminal 3": [40.0522, 116.611], "Haneda Airport Terminal 3": [35.5446, 139.768], "Haneda Airport Terminal 3 Station": [35.5443, 139.7686], "Noi Bai International Airport Terminal 2": [21.21889, 105.80446], "Shanghai Pudong International Airport Terminal 2": [31.14274, 121.80411], "Shanghai Pudong International Airport": [31.14274, 121.80411], "Narita International Airport Terminal 1": [35.7631, 140.38637], "Narita Airport Terminal 1 Station": [35.7654, 140.38599], "Hotel Livemax Shinjuku Kabukicho": [35.69655, 139.70437], "Omoide Yokocho Shinjuku": [35.69302, 139.6997], "Busta Shinjuku": [35.68882, 139.70069], "Chureito Pagoda": [35.50129, 138.80136], "Kawaguchiko Station": [35.49856, 138.76834], "Oishi Park Lake Kawaguchi": [35.52329, 138.74654], "Lawson Kawaguchiko Station Mae": [35.50316, 138.76927], "Senso-ji": [35.7134, 139.79553], "Nakamise Shopping Street": [35.7118, 139.7964], "Meiji Jingu": [35.67484, 139.69963], "Takeshita Street": [35.67116, 139.70496], "Shibuya Scramble Crossing": [35.6595, 139.7005], "Maihama Station": [35.63585, 139.88376], "Tokyo Disneyland Bus Terminal": [35.63618, 139.88099], "Tokyo Disneyland": [35.63266, 139.88142], "VIP Liner Kyoto Lounge": [34.985, 135.759], "Kimono rental Kiyomizu-zaka Kyoto": [34.99574, 135.7818], "Kiyomizu-dera": [34.9943, 135.78444], "Hotel Livemax BUDGET Kyoto Gojo": [34.99572, 135.7509], "Pontocho Alley": [35.00425, 135.77121], "Fushimi Inari Taisha": [34.96752, 135.77971], "Yodoyabashi Station": [34.69164, 135.50095], "Hotel Livemax Osaka Yodoyabashi": [34.68686, 135.50508], "Dotonbori Glico Sign": [34.66903, 135.50157], "Shinsaibashi-suji Shopping Street": [34.67067, 135.50133], "Minoh-Kayano Station": [34.8321, 135.48924], "Katsuo-ji Temple": [34.86562, 135.49226], "Shinsekai Osaka": [34.65209, 135.50619], "Tsutenkaku Tower": [34.65254, 135.50631], "Rinku Town Station": [34.41075, 135.29966], "Rinku Premium Outlets": [34.40629, 135.29523], "Kansai International Airport Terminal 1": [34.43433, 135.2442]};
 const SRC_={
 hnd1:['NearMe: từ Haneda đi Shinjuku','https://blog.nearme.jp/en/blog/2020-05-19-haneda-airport-access-from-shinjuku/'],
 hnd2:['NearMe: đến nhà ga quốc tế Haneda','https://blog.nearme.jp/en/blog/2020-12-01-haneda-airport-international-terminal-guide/'],
@@ -226,7 +228,7 @@ rinkuR:['Rome2rio: Namba đến Rinku Premium Outlets','https://www.rome2rio.com
 rinku:['Osaka Info: Rinku Premium Outlets','https://osaka-info.jp/en/spot/rinku-premium-outlets/'],
 nankaiR:['Nankai: ga Rinku Town','https://www.nankai.co.jp/en_railway/traffic/station/rinkutown.html'],
 };
-const GQ={'Hotel Livemax Shinjuku Kabukicho':'東京都新宿区歌舞伎町2丁目33-3','VIP Liner Kyoto Lounge':'京都府京都市南区西九条鳥居口町6'};
+const GQ={'Hotel Livemax Kyoto Kamogawamae':'京都府京都市下京区早尾町161','Hotel Livemax Shinjuku Kabukicho':'東京都新宿区歌舞伎町2丁目33-3','VIP Liner Kyoto Lounge':'京都府京都市南区西九条鳥居口町6'};
 const GM='Google Maps (bản đồ chặng ngay bên dưới)';
 // Điểm ở Trung Quốc: z chữ Hán, m nghĩa, b tên tra Baidu Maps, d điểm đặt xe DiDi, e ghi chú
 const CN={
@@ -237,6 +239,12 @@ const CN={
 "Temple of Heaven East Gate Beijing":{z:'天坛公园东门',m:'công viên Thiên Đàn, cổng Đông',b:'天坛公园-东门',d:'天坛公园东门',bv:'Công viên Thiên Đàn, cổng Đông',dv:'Công viên Thiên Đàn, cổng Đông'},
 };
 const R={
+"VIP Liner Kyoto Lounge>Hotel Livemax Kyoto Kamogawamae":{s:[["Đi bộ","Xuyên ga Kyoto sang bến bus cửa phía Bắc (cửa Karasuma), khoảng 5–10 phút"],["Bus","Bus thành phố đi theo đường Kawaramachi (số 4, 17 hoặc 205) đến bến Kawaramachi Gojo, khoảng 10 phút, ¥230/người, trả bằng Suica được. Xem tuyến chính xác trên bản đồ"],["Đi bộ","Từ bến ra phía sông Kamo khoảng 5 phút là đến khách sạn"]]},
+"Hotel Livemax Kyoto Kamogawamae>Kimono rental Kiyomizu-zaka Kyoto":{s:[["Đi bộ","Qua cầu Gojo sang bờ Đông, đi lên dốc Gojo-zaka đến tiệm kimono, khoảng 20 phút"]]},
+"Kiyomizu-dera>Hotel Livemax Kyoto Kamogawamae":{s:[["Đi bộ","Xuống dốc, qua cầu Gojo về khách sạn, khoảng 20 phút"],["Taxi","Mặc kimono mệt thì đi taxi, khoảng 5–10 phút"]]},
+"Hotel Livemax Kyoto Kamogawamae>Pontocho Alley":{s:[["Đi bộ","Đi dọc bờ sông Kamo lên phía Bắc, khoảng 15 phút"],["Tàu","Hoặc tàu Keihan 1 ga từ Kiyomizu-Gojo đến Gion-Shijo, đi bộ 3 phút"]]},
+"Fushimi Inari Taisha>Hotel Livemax Kyoto Kamogawamae":{s:[["Đi bộ","Đến ga Keihan Fushimi-Inari, khoảng 5 phút"],["Tàu","Tàu Keihan (Local hoặc Express) về ga Kiyomizu-Gojo, khoảng 10 phút"],["Đi bộ","Về khách sạn khoảng 4 phút"]]},
+"Hotel Livemax Kyoto Kamogawamae>Yodoyabashi Station":{s:[["Đi bộ","Đến ga Keihan Kiyomizu-Gojo, khoảng 4 phút"],["Tàu","Tàu Keihan Main Line thẳng đến Yodoyabashi (ga cuối), khoảng 50 phút, ~¥490/người. Chuyến Limited Express có thể không dừng Kiyomizu-Gojo, xem bảng giờ ở ga"]]},
 "Beijing Capital International Airport Terminal 3>Kaisheng Xingfeng International Hotel Beijing":{s:[["Taxi","Gọi DiDi hoặc taxi, khoảng 15–20 phút. Khách sạn có xe đón sân bay, gọi trước để hỏi giờ"]]},
 "Kaisheng Xingfeng International Hotel Beijing>Tiananmen Beijing":{s:[["Taxi","Khoảng 40 phút, khoảng 30 km"]]},
 "Tiananmen Beijing>Qianmen Street Beijing":{s:[["Taxi","06:35 gọi xe, khoảng 10 phút"]]},
@@ -284,11 +292,11 @@ const START={
 "Busta Shinjuku":{s:[["Đi bộ","Busta Shinjuku nối thẳng với cửa Nam ga Shinjuku, bus đi ở tầng 4"]],r:['kosoku',GM]},
 "Senso-ji":{s:[["Tàu","JR Chuo từ Shinjuku đến Kanda, khoảng 13 phút"],["Tàu","Đổi tuyến Ginza (màu cam, G) đến Asakusa, khoảng 10 phút. Cả chặng khoảng 25–35 phút, ~¥340/người"]],r:['tobu','mile']},
 "Maihama Station":{s:[["Tàu","JR Chuo từ Shinjuku đến Tokyo, khoảng 14 phút"],["Đi bộ","Trong ga Tokyo đi bộ đến sân ga tuyến Keiyo, khoảng 5–15 phút (đường hầm dài)"],["Tàu","JR Keiyo đến Maihama, khoảng 15 phút"]],r:['tdr']},
-"Fushimi Inari Taisha":{s:[["Tàu","Từ ga Kyoto đi JR Nara Line (chỉ tàu local dừng) đến ga Inari, khoảng 5 phút, ~¥150/người; cổng đền ngay trước ga"]],r:['inari']},
+"Fushimi Inari Taisha":{s:[["Đi bộ","Từ khách sạn đến ga Keihan Kiyomizu-Gojo, khoảng 4 phút"],["Tàu","Tàu Keihan (Local hoặc Express) đến ga Fushimi-Inari, khoảng 10 phút"],["Đi bộ","Cổng đền cách ga khoảng 5 phút"]],r:[GM]},
 "Minoh-Kayano Station":{s:[["Tàu","Tuyến Midosuji từ Yodoyabashi, chọn chuyến ghi đích \"Minoh-kayano\", đi thẳng đến ga cuối, không đổi tàu"]],r:['kitakyu','midosuji']},
 "Rinku Town Station":{s:[["Tàu","Tuyến Midosuji Yodoyabashi → Namba, khoảng 6–10 phút"],["Tàu","Tàu Nankai từ Namba đến Rinku Town, khoảng 36 phút, ~¥600–700/người"]],r:['midosuji','rinkuR']},
 };
-const HOTEL={d2:'Hotel Livemax Shinjuku Kabukicho',d3:'Hotel Livemax Shinjuku Kabukicho',d4:'Hotel Livemax Shinjuku Kabukicho',d6:'Hotel Livemax BUDGET Kyoto Gojo',d7:'Hotel Livemax Osaka Yodoyabashi',d8:'Hotel Livemax Osaka Yodoyabashi'};
+const HOTEL={d2:'Hotel Livemax Shinjuku Kabukicho',d3:'Hotel Livemax Shinjuku Kabukicho',d4:'Hotel Livemax Shinjuku Kabukicho',d6:'Hotel Livemax Kyoto Kamogawamae',d7:'Hotel Livemax Osaka Yodoyabashi',d8:'Hotel Livemax Osaka Yodoyabashi'};
 const TIPS=[
  ['Tiền','Đổi khoảng ¥80.000–100.000 tiền mặt. Tủ khoá, xe bus và quán nhỏ nhiều nơi chỉ nhận tiền mặt.'],
  ['Tiền','Hoá đơn từ ¥5.500 mới được hoàn thuế. Có thể làm hoàn thuế trên website.'],
@@ -301,7 +309,7 @@ const TIPS=[
  ['Ăn uống','Trên Google Maps, quán từ 3,5 sao trở lên ở Nhật đã là ngon.'],
  ['Đặt phòng','Jalan và Rakuten (trang cho người Nhật) thường có giá tốt hơn.'],
  ['Đồ mang','Cầm sẵn ổ chuyển đổi điện.'],
- ['Quá cảnh','Chiều đi quá cảnh Bắc Kinh, chiều về quá cảnh Thượng Hải, đều qua đêm: hỏi Air China về khách sạn quá cảnh. Cài Alipay hoặc WeChat Pay.'],
+ ['Quá cảnh','Chiều đi ngủ ở Bắc Kinh, chiều về ngủ ở Thượng Hải, đều là khách sạn quá cảnh miễn phí của Air China (đã đặt, hãng tự xếp khách sạn, không đổi được). Cài Alipay hoặc WeChat Pay.'],
  ['Trung Quốc','Google Maps và Google không dùng được bình thường. Tra đường bằng Baidu Maps: bấm Chép ở từng điểm rồi dán vào ô tìm kiếm.'],
  ['Trung Quốc','Gọi xe: mở Alipay, tìm 滴滴出行 (DiDi, app gọi xe), dán tên vào ô điểm đến, chọn dòng có 北京 (Bắc Kinh), so biển số trước khi lên xe. Không cần số điện thoại Trung Quốc.'],
  ['Visa','Visa 1 lần có hạn 3 tháng từ ngày cấp. Chỉ thanh toán vé không hoàn sau khi có visa.'],
@@ -310,10 +318,10 @@ const FIX=[
  {id:'fl',n:'Vé máy bay Air China, 2 người',v:18834398,paid:18804677,pd:'24/12'},
  {id:'visa',n:'Phí visa (Hanoitourist)',v:5800000,paid:5800000,pd:'24/12'},
  {id:'h1',n:'Khách sạn Livemax Shinjuku-Kabukicho, 3 đêm',v:4705994,paid:4705994,pd:'đã đặt'},
- {id:'h2',n:'Khách sạn Kyoto, 1 đêm (chưa đặt)',v:1885220},
+ {id:'h2',n:'Khách sạn Livemax Kyoto Kamogawamae, 1 đêm',v:1129700,paid:1129700,pd:'Traveloka 30/12'},
  {id:'h3',n:'Khách sạn Osaka, 2 đêm (chưa đặt)',v:2112000},
  {id:'vip',n:'Xe đêm VIP Liner, 2 người',y:16000},
- {id:'tr',n:'Khách sạn quá cảnh Bắc Kinh, Thượng Hải (nếu được ra ngoài)',v:3600000},
+ {id:'tr',n:'Khách sạn quá cảnh Bắc Kinh, Thượng Hải (Air China miễn phí, đã đặt)',v:0,paid:0,pd:'miễn phí'},
  {id:'es',n:'eSIM Nhật và Trung Quốc',v:300000},
  {id:'in',n:'Bảo hiểm du lịch',v:600000},
  {id:'dp',n:'Dự phòng',v:3000000},
