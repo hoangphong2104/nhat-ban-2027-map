@@ -21,6 +21,7 @@ h2{font:700 20px Georgia,serif;margin:4px 0 2px}.dsub{color:var(--mu);font-size:
 .num{flex:none;width:26px;height:26px;border-radius:50%;background:var(--am);color:#fff;font:700 13px/26px system-ui;text-align:center;margin-top:2px}
 .tm{font:600 12px ui-monospace,monospace;color:var(--am)}.nm{font-weight:600}.o{font-size:13px;color:var(--mu)}
 .cost{display:inline-block;margin-top:5px;font:600 12px system-ui;color:var(--am);background:var(--ams);padding:2px 8px;border-radius:6px}
+.warn{margin:6px 0;padding:9px 11px;background:#fde7e3;border:2px solid #d9534f;color:#8a1f17;border-radius:9px;font-size:14px;line-height:1.5}.warn b{display:block;margin-bottom:2px}
 .tip{margin-top:6px;padding:7px 9px;background:var(--cos);color:var(--co);border-radius:8px;font-size:13px;line-height:1.45}
 .fl{display:flex;gap:10px;align-items:center;background:#ece8f6;border:1px solid #d9d2ee;border-radius:12px;padding:10px 12px;margin:0 0 10px}.fi{flex:none;width:26px;height:26px;border-radius:50%;background:#5b4a99;color:#fff;font-size:14px;line-height:26px;text-align:center}.fl .tm{color:#5b4a99}.fo{font-size:13.5px;font-weight:600}
 .cn{margin-top:8px;padding:8px 10px;background:var(--tes);border-radius:8px;font-size:13.5px}
@@ -113,7 +114,7 @@ const D0=[
 {k:'d0',c:'12/3 · T6',t:'Hà Nội → Bắc Kinh',s:'Bay trưa, tối nghỉ ở khách sạn quá cảnh gần sân bay',e:[
  {t:'10:30',n:'Có mặt sân bay Nội Bài, nhà ga T2',q:'Noi Bai International Airport Terminal 2',v:250000,o:'Trước giờ bay 3 tiếng, làm thủ tục ở quầy Air China. Grab ra sân bay',tip:'Mang ổ chuyển đổi điện (Nhật dùng phích dẹt 2 chân, 100V).'},
  {t:'13:30',n:'CA742',f:1,o:'Hà Nội, Nội Bài T2 · 13:30 → Bắc Kinh, Capital T3 · 18:15'},
- {t:'18:15',n:'Đến sân bay Bắc Kinh (Capital), nhà ga T3, quá cảnh qua đêm',q:'Beijing Capital International Airport Terminal 3',v:700000,o:'Nhập cảnh, dự kiến xong khoảng 19:30. Trước đó, hỏi quầy Air China ở Nội Bài về thẻ lên máy bay CA167 và việc gửi thẳng hành lý đến Haneda (HND). Cài Alipay, liên kết thẻ trước khi bay.'},
+ {t:'18:15',n:'Đến sân bay Bắc Kinh (Capital), nhà ga T3, quá cảnh qua đêm',q:'Beijing Capital International Airport Terminal 3',v:700000,w:'Xuống máy bay đi theo biển 入境 / Arrivals (nhập cảnh), KHÔNG đi theo biển 国际中转 / International Transfer: đi lối đó sẽ ở lại trong khu quá cảnh, không ra khách sạn được. Ở cửa nhập cảnh xếp hàng 外国人 / Foreigners, xuất trình hộ chiếu, vé chuyến CA167 sáng mai và xác nhận khách sạn quá cảnh, nói xin nhập cảnh quá cảnh 24 giờ (24-hour transit). Qua nhập cảnh, lấy hành lý nếu chưa gửi thẳng, rồi đến quầy chuyển tiếp Air China (国航中转服务柜台) tầng 2 nhà ga T3, đối diện cửa B để được xếp xe về khách sạn. Quầy đóng thì gọi 95583.',o:'Nhập cảnh, dự kiến xong khoảng 19:30. Trước đó, hỏi quầy Air China ở Nội Bài về thẻ lên máy bay CA167 và việc gửi thẳng hành lý đến Haneda (HND). Cài Alipay, liên kết thẻ trước khi bay.'},
  {t:'19:50',n:'Nhận phòng khách sạn quá cảnh Kaisheng Xingfeng',q:'Kaisheng Xingfeng International Hotel Beijing',o:'Phòng Air China cấp, đã đặt. Điện thoại 010-84456688. Nhờ lễ tân gọi taxi cho 05:20 sáng hôm sau, hỏi chỗ gửi vali và giờ xe ra nhà ga T3.'},
 ]},
 {k:'d1',c:'13/3 · T7',t:'Bắc Kinh sáng sớm → Tokyo',s:'Sáng dạo Bắc Kinh, chiều tới Haneda, tối ở Shinjuku',e:[
@@ -177,7 +178,7 @@ const D0=[
  {t:'09:30',n:'Rinku Premium Outlets',q:'Rinku Premium Outlets',y:2500,o:'Ăn trưa ở đây. Tiền mua sắm tính riêng.',tip:'Hoá đơn từ ¥5.500 trở lên mới được miễn thuế, mang hộ chiếu. Đồ miễn thuế để trong vali xách tay, đừng ký gửi vội.'},
  {t:'13:30',n:'Ra sân bay Kansai, nhà ga T1',q:'Kansai International Airport Terminal 1',y:800,o:'Có mặt quầy Air China trước 14:00 (2,5 tiếng trước giờ bay)'},
  {t:'16:30',n:'CA858',f:1,o:'Osaka, Kansai T1 · 16:30 → Thượng Hải, Phố Đông · 18:20'},
- {t:'18:20',n:'Đến sân bay Phố Đông, quá cảnh qua đêm',q:'Shanghai Pudong International Airport',v:700000,o:'Chờ khoảng 19 tiếng 45 phút',tip:'Đã đặt khách sạn quá cảnh miễn phí của Air China (hãng tự xếp khách sạn, không đổi được). Xem tên khách sạn và chỗ đón xe trong app Air China.'},
+ {t:'18:20',n:'Đến sân bay Phố Đông, quá cảnh qua đêm',q:'Shanghai Pudong International Airport',v:700000,w:'Xuống máy bay đi theo biển 入境 / Arrivals (nhập cảnh), KHÔNG đi theo biển 国际中转 / International Transfer: đi lối đó sẽ ở lại trong khu quá cảnh, không ra khách sạn được. Ở cửa nhập cảnh xếp hàng 外国人 / Foreigners, xuất trình hộ chiếu, vé chuyến CA755 sáng mai và xác nhận khách sạn quá cảnh. Qua nhập cảnh thì tìm quầy chuyển tiếp Air China để được xếp xe về khách sạn. Quầy đóng thì gọi 95583.',o:'Chờ khoảng 19 tiếng 45 phút',tip:'Đã đặt khách sạn quá cảnh miễn phí của Air China (hãng tự xếp khách sạn, không đổi được). Xem tên khách sạn và chỗ đón xe trong app Air China.'},
 ]},
 {k:'d9',c:'21/3 · CN',t:'Thượng Hải → Hà Nội',s:'Sáng làm thủ tục, chiều về tới nhà',e:[
  {t:'11:30',n:'Có mặt lại sân bay Phố Đông, làm thủ tục chuyến CA755',q:'Shanghai Pudong International Airport',o:'Trước giờ bay khoảng 2,5 tiếng. Nếu ra ngoài ngủ khách sạn thì rời khách sạn trước 10:30'},
@@ -337,7 +338,7 @@ const num=v=>parseInt(String(v||'').replace(/\D/g,''))||0;
 const vn=n=>Math.round(n).toLocaleString('vi-VN')+'đ';
 const est=x=>(x.v||0)+(x.y||0)*S.rate;
 let cur=0,editing=false;{const m=/^#ngay-(\d)$/.exec(location.hash);if(m)cur=+m[1]}
-const stops=i=>S.ed[i]||D0[i].e.filter(x=>x.q).map(x=>({t:x.t,n:x.n,q:x.q,o:x.o,tip:x.tip,y:x.y,v:x.v}));
+const stops=i=>S.ed[i]||D0[i].e.filter(x=>x.q).map(x=>({t:x.t,n:x.n,q:x.q,o:x.o,tip:x.tip,y:x.y,v:x.v,w:x.w}));
 const flights=i=>D0[i].e.filter(x=>x.f);
 const loc=s=>GQ[s.q]||s.q;
 const dirEmbed=(a,b,c)=>`https://maps.google.com/maps?saddr=${enc(loc(a))}&daddr=${enc(loc(b))}&dirflg=${c?'d':'r'}&hl=vi&output=embed`;
@@ -359,12 +360,12 @@ const dayActual=i=>stops(i).reduce((t,s)=>t+num((S.nt[nk(i,s)]||{}).a),0)+(S.ex[
 const dayEst=i=>D0[i].e.reduce((t,x)=>t+est(x),0);
 
 const flightCard=f=>`<div class="fl"><span class="fi">✈</span><div><div class="tm">${esc(f.t)} · Air China ${esc(f.n)}</div><div class="fo">${esc(f.o||'')}</div></div></div>`;
-function stopCard(s,i){const N=S.nt[nk(cur,s)]||{};const c=est(s);return `<div class="st"><div class="row"><span class="num">${i+1}</span><div style="flex:1"><div class="tm">${esc(s.t||'')}</div><div class="nm">${esc(s.n)}</div>${s.o?`<div class="o">${esc(s.o)}</div>`:''}
+function stopCard(s,i){const N=S.nt[nk(cur,s)]||{};const c=est(s);return `<div class="st"><div class="row"><span class="num">${i+1}</span><div style="flex:1"><div class="tm">${esc(s.t||'')}</div><div class="nm">${esc(s.n)}</div>${s.w?`<div class="warn"><b>Quan trọng khi xuống máy bay</b>${esc(s.w)}</div>`:''}${s.o?`<div class="o">${esc(s.o)}</div>`:''}
  ${c?`<span class="cost">Dự trù: ${s.y?'¥'+s.y.toLocaleString('vi-VN')+' ≈ ':''}${vn(c)}</span>`:''}${TIP[s.q]?`<div class="tip"><b>Mẹo</b> ${esc(TIP[s.q])}</div>`:''}${cnBox(s.q)}
 
  <div class="tools"><button data-a="up" data-k="${i}" aria-label="Lên">↑</button><button data-a="dn" data-k="${i}" aria-label="Xuống">↓</button><button data-a="rm" data-k="${i}">Xoá</button></div></div></div></div>`}
 function timeline(S_){const edited=!!S.ed[cur];let h='',i=0,prev=null,gap=false;
- const ev=edited?S_.map(x=>({...x})):D0[cur].e.map(x=>x.f?x:{t:x.t,n:x.n,q:x.q,o:x.o,tip:x.tip,y:x.y,v:x.v});
+ const ev=edited?S_.map(x=>({...x})):D0[cur].e.map(x=>x.f?x:{t:x.t,n:x.n,q:x.q,o:x.o,tip:x.tip,y:x.y,v:x.v,w:x.w});
  if(edited)h+=flights(cur).map(flightCard).join('');
  for(const x of ev){if(x.f&&!edited){h+=flightCard(x);gap=true;continue}if(!x.q)continue;
   if(prev){if(!gap&&prev.q!==x.q)h+=legHTML(prev,x,i)}else h+=startHTML(x);
